@@ -1,0 +1,39 @@
+---
+id: jg-high-performance-三种消费者类型对比-872
+title: 三种消费者类型对比
+direction: java
+category: high-performance
+difficulty: L2
+tags: [high-performance]
+source_repo: Snailclimb/JavaGuide
+source_file: high-performance/message-queue/rocketmq-questions.md
+key_points: []   # TODO: 用 LLM 生成评分参考点
+status: draft    # draft | reviewed | published
+---
+
+## 题目
+
+三种消费者类型对比
+
+## 参考答案
+
+| 对比项         | PushConsumer                                                             | SimpleConsumer                                       | PullConsumer                                       |
+| -------------- | ------------------------------------------------------------------------ | ---------------------------------------------------- | -------------------------------------------------- |
+| 接口方式       | 使用监听器回调接口返回消费结果，消费者仅允许在监听器范围内处理消费逻辑。 | 业务方自行实现消息处理，并主动调用接口返回消费结果。 | 业务方自行按队列拉取消息，并可选择性地提交消费结果 |
+| 消费并发度管理 | 由 SDK 管理消费并发度。                                                  | 由业务方消费逻辑自行管理消费线程。                   | 由业务方消费逻辑自行管理消费线程。                 |
+| 负载均衡粒度   | 5.0 SDK 是消息粒度，更均衡，早期版本是队列维度                           | 消息粒度，更均衡                                     | 队列粒度，吞吐攒批性能更好，但容易不均衡           |
+| 接口灵活度     | 高度封装，不够灵活。                                                     | 原子接口，可灵活自定义。                             | 原子接口，可灵活自定义。                           |
+| 适用场景       | 适用于无自定义流程的业务消息开发场景。                                   | 适用于需要高度自定义业务流程的业务开发场景。         | 仅推荐在流处理框架场景下集成使用                   |
+
+**选择建议：**
+
+- **普通场景**：优先使用 **PushConsumer**，开发简单，SDK 自动管理拉取和提交
+- **消息处理时长不可控**：使用 **SimpleConsumer**，可以自定义处理时长
+- **需要精细控制**：使用 **PullConsumer**，完全自主控制拉取过程
+
+**注意**：生产环境中相同的 ConsumerGroup 下严禁混用 PullConsumer 和其他两种消费者，否则会导致消息消费异常。
+
+## 致敬来源
+
+本题参考自 [JavaGuide](https://github.com/Snailclimb/JavaGuide)，文件路径：`high-performance/message-queue/rocketmq-questions.md`。
+请在正式使用前重新撰写以避免版权问题。

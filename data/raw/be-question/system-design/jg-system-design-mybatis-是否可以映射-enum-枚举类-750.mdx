@@ -1,0 +1,30 @@
+---
+id: jg-system-design-mybatis-是否可以映射-enum-枚举类-750
+title: MyBatis 是否可以映射 Enum 枚举类？
+direction: java
+category: system-design
+difficulty: L2
+tags: [system-design]
+source_repo: Snailclimb/JavaGuide
+source_file: system-design/framework/mybatis/mybatis-interview.md
+key_points: []   # TODO: 用 LLM 生成评分参考点
+status: draft    # draft | reviewed | published
+---
+
+## 题目
+
+MyBatis 是否可以映射 Enum 枚举类？
+
+## 参考答案
+
+注：我出的
+
+答：MyBatis 可以映射枚举类，不单可以映射枚举类，MyBatis 可以映射任何对象到表的一列上。映射方式为自定义一个 `TypeHandler` ，实现 `TypeHandler` 的 `setParameter()` 和 `getResult()` 接口方法。 `TypeHandler` 有两个作用：
+
+- 一是完成从 javaType 至 jdbcType 的转换；
+- 二是完成 jdbcType 至 javaType 的转换，体现为 `setParameter()` 和 `getResult()` 两个方法，分别代表设置 sql 问号占位符参数和获取列查询结果。
+
+## 致敬来源
+
+本题参考自 [JavaGuide](https://github.com/Snailclimb/JavaGuide)，文件路径：`system-design/framework/mybatis/mybatis-interview.md`。
+请在正式使用前重新撰写以避免版权问题。

@@ -1,0 +1,31 @@
+---
+id: jg-java-basics-介绍一下动态代理在框架中的实际应用场景-79
+title: 介绍一下动态代理在框架中的实际应用场景
+direction: java
+category: java-basics
+difficulty: L3
+tags: [java-basics, transaction]
+source_repo: Snailclimb/JavaGuide
+source_file: java/basis/java-basic-questions-03.md
+key_points: []   # TODO: 用 LLM 生成评分参考点
+status: draft    # draft | reviewed | published
+---
+
+## 题目
+
+介绍一下动态代理在框架中的实际应用场景
+
+## 参考答案
+
+动态代理最典型的应用场景就是**Spring AOP**。
+
+AOP(Aspect-Oriented Programming:面向切面编程)能够将那些与业务无关，却为业务模块所共同调用的逻辑或责任（例如事务处理、日志管理、权限控制等）封装起来，便于减少系统的重复代码，降低模块间的耦合度，并有利于未来的可拓展性和可维护性。
+
+Spring AOP 就是基于动态代理的，如果要代理的对象，实现了某个接口，那么 Spring AOP 会使用 **JDK Proxy**，去创建代理对象，而对于没有实现接口的对象，就无法使用 JDK Proxy 去进行代理了，这时候 Spring AOP 会使用 **Cglib** 生成一个被代理对象的子类来作为代理，如下图所示：
+
+![SpringAOPProcess](https://oss.javaguide.cn/github/javaguide/system-design/framework/spring/230ae587a322d6e4d09510161987d346.jpeg)
+
+## 致敬来源
+
+本题参考自 [JavaGuide](https://github.com/Snailclimb/JavaGuide)，文件路径：`java/basis/java-basic-questions-03.md`。
+请在正式使用前重新撰写以避免版权问题。

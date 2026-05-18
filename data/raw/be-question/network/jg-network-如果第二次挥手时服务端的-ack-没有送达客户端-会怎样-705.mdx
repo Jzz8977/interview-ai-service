@@ -1,0 +1,27 @@
+---
+id: jg-network-如果第二次挥手时服务端的-ack-没有送达客户端-会怎样-705
+title: 如果第二次挥手时服务端的 ACK 没有送达客户端，会怎样？
+direction: common
+category: network
+difficulty: L2
+tags: [network]
+source_repo: Snailclimb/JavaGuide
+source_file: cs-basics/network/tcp-connection-and-disconnection.md
+key_points: []   # TODO: 用 LLM 生成评分参考点
+status: draft    # draft | reviewed | published
+---
+
+## 题目
+
+如果第二次挥手时服务端的 ACK 没有送达客户端，会怎样？
+
+## 参考答案
+
+客户端发送第一次 FIN 后进入 `FIN_WAIT_1`，并启动重传计时器。如果在超时时间内没有收到对端对 FIN 的确认 ACK，客户端会重传 FIN。
+
+服务端如果收到重复 FIN，通常会再次发送 ACK。如果由于网络问题 ACK 一直无法送达，客户端在达到一定重试或超时阈值后，可能报错或放弃。具体行为受实现和参数影响，例如 Linux 中的 `tcp_retries2` 等。
+
+## 致敬来源
+
+本题参考自 [JavaGuide](https://github.com/Snailclimb/JavaGuide)，文件路径：`cs-basics/network/tcp-connection-and-disconnection.md`。
+请在正式使用前重新撰写以避免版权问题。

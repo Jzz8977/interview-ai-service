@@ -1,0 +1,33 @@
+---
+id: jg-high-performance-什么情况下需要分库分表-880
+title: 什么情况下需要分库分表？
+direction: java
+category: high-performance
+difficulty: L3
+tags: [high-performance, index]
+source_repo: Snailclimb/JavaGuide
+source_file: high-performance/read-and-write-separation-and-library-subtable.md
+key_points: []   # TODO: 用 LLM 生成评分参考点
+status: draft    # draft | reviewed | published
+---
+
+## 题目
+
+什么情况下需要分库分表？
+
+## 参考答案
+
+遇到下面几种场景可以考虑分库分表：
+
+- 单表的数据量达到千万级别以上（具体阈值取决于表结构复杂度、索引数量、硬件配置等），数据库读写速度明显下降。
+- 数据库中的数据占用的空间越来越大，备份时间越来越长。
+- 应用的并发量太大（应该优先考虑其他性能优化方法，而非分库分表）。
+
+不过，分库分表的成本太高，如非必要尽量不要采用。而且，并不一定是单表千万级数据量就要分表，毕竟每张表包含的字段不同，它们在不错的性能下能够存放的数据量也不同，还是要具体情况具体分析。
+
+之前看过一篇文章分析 “[InnoDB 中高度为 3 的 B+ 树最多可以存多少数据](https://juejin.cn/post/7165689453124517896)”，写的挺不错，感兴趣的可以看看。
+
+## 致敬来源
+
+本题参考自 [JavaGuide](https://github.com/Snailclimb/JavaGuide)，文件路径：`high-performance/read-and-write-separation-and-library-subtable.md`。
+请在正式使用前重新撰写以避免版权问题。

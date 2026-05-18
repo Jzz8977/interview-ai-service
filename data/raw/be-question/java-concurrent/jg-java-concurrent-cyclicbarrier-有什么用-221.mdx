@@ -1,0 +1,29 @@
+---
+id: jg-java-concurrent-cyclicbarrier-有什么用-221
+title: CyclicBarrier 有什么用？
+direction: java
+category: java-concurrent
+difficulty: L4
+tags: [java-concurrent, aqs]
+source_repo: Snailclimb/JavaGuide
+source_file: java/concurrent/java-concurrent-questions-03.md
+key_points: []   # TODO: 用 LLM 生成评分参考点
+status: draft    # draft | reviewed | published
+---
+
+## 题目
+
+CyclicBarrier 有什么用？
+
+## 参考答案
+
+`CyclicBarrier` 和 `CountDownLatch` 非常类似，它也可以实现线程间的技术等待，但是它的功能比 `CountDownLatch` 更加复杂和强大。主要应用场景和 `CountDownLatch` 类似。
+
+> `CountDownLatch` 的实现是基于 AQS 的，而 `CyclicBarrier` 是基于 `ReentrantLock`(`ReentrantLock` 也属于 AQS 同步器)和 `Condition` 的。
+
+`CyclicBarrier` 的字面意思是可循环使用（Cyclic）的屏障（Barrier）。它要做的事情是：让一组线程到达一个屏障（也可以叫同步点）时被阻塞，直到最后一个线程到达屏障时，屏障才会开门，所有被屏障拦截的线程才会继续干活。
+
+## 致敬来源
+
+本题参考自 [JavaGuide](https://github.com/Snailclimb/JavaGuide)，文件路径：`java/concurrent/java-concurrent-questions-03.md`。
+请在正式使用前重新撰写以避免版权问题。

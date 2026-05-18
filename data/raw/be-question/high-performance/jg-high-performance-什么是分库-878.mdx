@@ -1,0 +1,37 @@
+---
+id: jg-high-performance-什么是分库-878
+title: 什么是分库？
+direction: java
+category: high-performance
+difficulty: L2
+tags: [high-performance]
+source_repo: Snailclimb/JavaGuide
+source_file: high-performance/read-and-write-separation-and-library-subtable.md
+key_points: []   # TODO: 用 LLM 生成评分参考点
+status: draft    # draft | reviewed | published
+---
+
+## 题目
+
+什么是分库？
+
+## 参考答案
+
+**分库** 就是将数据库中的数据分散到不同的数据库上，可以垂直分库，也可以水平分库。
+
+**垂直分库** 就是把单一数据库按照业务进行划分，不同的业务使用不同的数据库，进而将一个数据库的压力分担到多个数据库。
+
+举个例子：说你将数据库中的用户表、订单表和商品表分别单独拆分为用户数据库、订单数据库和商品数据库。
+
+![垂直分库](./images/read-and-write-separation-and-library-subtable/vertical-slicing-database.png)
+
+**水平分库** 是把同一个表按一定规则拆分到不同的数据库中，每个库可以位于不同的服务器上，这样就实现了水平扩展，解决了单表的存储和性能瓶颈的问题。
+
+举个例子：订单表数据量太大，你对订单表进行了水平切分（水平分表），然后将切分后的 2 张订单表分别放在两个不同的数据库。
+
+![水平分库](./images/read-and-write-separation-and-library-subtable/horizontal-slicing-database.png)
+
+## 致敬来源
+
+本题参考自 [JavaGuide](https://github.com/Snailclimb/JavaGuide)，文件路径：`high-performance/read-and-write-separation-and-library-subtable.md`。
+请在正式使用前重新撰写以避免版权问题。

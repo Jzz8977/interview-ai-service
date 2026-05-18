@@ -1,0 +1,54 @@
+---
+id: jg-java-collection-判断元素是否存在-103
+title: 判断元素是否存在
+direction: java
+category: java-collection
+difficulty: L2
+tags: [java-collection, arraylist]
+source_repo: Snailclimb/JavaGuide
+source_file: java/collection/copyonwritearraylist-source-code.md
+key_points: []   # TODO: 用 LLM 生成评分参考点
+status: draft    # draft | reviewed | published
+---
+
+## 题目
+
+判断元素是否存在
+
+## 参考答案
+
+`CopyOnWriteArrayList`提供了两个用于判断指定元素是否在列表中的方法：
+
+- `contains(Object o)`：判断是否包含指定元素。
+- `containsAll(Collection<?> c)`：判断是否保证指定集合的全部元素。
+
+```java
+// 判断是否包含指定元素
+public boolean contains(Object o) {
+    //获取当前array数组
+    Object[] elements = getArray();
+    //调用index尝试查找指定元素，如果返回值大于等于0，则返回true，否则返回false
+    return indexOf(o, elements, 0, elements.length) >= 0;
+}
+
+// 判断是否保证指定集合的全部元素
+public boolean containsAll(Collection<?> c) {
+    //获取当前array数组
+    Object[] elements = getArray();
+    //获取数组长度
+    int len = elements.length;
+    //遍历指定集合
+    for (Object e : c) {
+        //循环调用indexOf方法判断，只要有一个没有包含就直接返回false
+        if (indexOf(e, elements, 0, len) < 0)
+            return false;
+    }
+    //最后表示全部包含或者制定集合为空集合，那么返回true
+    return true;
+}
+```
+
+## 致敬来源
+
+本题参考自 [JavaGuide](https://github.com/Snailclimb/JavaGuide)，文件路径：`java/collection/copyonwritearraylist-source-code.md`。
+请在正式使用前重新撰写以避免版权问题。

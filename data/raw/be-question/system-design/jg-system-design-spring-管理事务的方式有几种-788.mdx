@@ -1,0 +1,26 @@
+---
+id: jg-system-design-spring-管理事务的方式有几种-788
+title: Spring 管理事务的方式有几种？
+direction: java
+category: system-design
+difficulty: L2
+tags: [system-design, lock, transaction]
+source_repo: Snailclimb/JavaGuide
+source_file: system-design/framework/spring/spring-knowledge-and-questions-summary.md
+key_points: []   # TODO: 用 LLM 生成评分参考点
+status: draft    # draft | reviewed | published
+---
+
+## 题目
+
+Spring 管理事务的方式有几种？
+
+## 参考答案
+
+- **编程式事务**：在代码中硬编码(在分布式系统中推荐使用) : 通过 `TransactionTemplate`或者 `TransactionManager` 手动管理事务，事务范围过大会出现事务未提交导致超时，因此事务要比锁的粒度更小。
+- **声明式事务**：在 XML 配置文件中配置或者直接基于注解（单体应用或者简单业务系统推荐使用） : 实际是通过 AOP 实现（基于`@Transactional` 的全注解方式使用最多）
+
+## 致敬来源
+
+本题参考自 [JavaGuide](https://github.com/Snailclimb/JavaGuide)，文件路径：`system-design/framework/spring/spring-knowledge-and-questions-summary.md`。
+请在正式使用前重新撰写以避免版权问题。

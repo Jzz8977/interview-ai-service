@@ -1,0 +1,50 @@
+---
+id: jg-system-design-多个切面的执行顺序如何控制-780
+title: 多个切面的执行顺序如何控制？
+direction: java
+category: system-design
+difficulty: L2
+tags: [system-design]
+source_repo: Snailclimb/JavaGuide
+source_file: system-design/framework/spring/spring-knowledge-and-questions-summary.md
+key_points: []   # TODO: 用 LLM 生成评分参考点
+status: draft    # draft | reviewed | published
+---
+
+## 题目
+
+多个切面的执行顺序如何控制？
+
+## 参考答案
+
+1、通常使用`@Order` 注解直接定义切面顺序
+
+```java
+// 值越小优先级越高
+@Order(3)
+@Component
+@Aspect
+public class LoggingAspect implements Ordered {
+```
+
+**2、实现`Ordered` 接口重写 `getOrder` 方法。**
+
+```java
+@Component
+@Aspect
+public class LoggingAspect implements Ordered {
+
+    // ....
+
+    @Override
+    public int getOrder() {
+        // 返回值越小优先级越高
+        return 1;
+    }
+}
+```
+
+## 致敬来源
+
+本题参考自 [JavaGuide](https://github.com/Snailclimb/JavaGuide)，文件路径：`system-design/framework/spring/spring-knowledge-and-questions-summary.md`。
+请在正式使用前重新撰写以避免版权问题。

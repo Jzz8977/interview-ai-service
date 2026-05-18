@@ -1,0 +1,27 @@
+---
+id: jg-java-collection-linkedlist-插入和删除元素的时间复杂度-147
+title: LinkedList 插入和删除元素的时间复杂度？
+direction: java
+category: java-collection
+difficulty: L2
+tags: [java-collection, linkedlist]
+source_repo: Snailclimb/JavaGuide
+source_file: java/collection/linkedlist-source-code.md
+key_points: []   # TODO: 用 LLM 生成评分参考点
+status: draft    # draft | reviewed | published
+---
+
+## 题目
+
+LinkedList 插入和删除元素的时间复杂度？
+
+## 参考答案
+
+- 头部插入/删除：只需要修改头结点的指针即可完成插入/删除操作，因此时间复杂度为 O(1)。
+- 尾部插入/删除：只需要修改尾结点的指针即可完成插入/删除操作，因此时间复杂度为 O(1)。
+- 指定位置插入/删除：需要先移动到指定位置，再修改指定节点的指针完成插入/删除，不过由于有头尾指针，可以从较近的指针出发，因此需要遍历平均 n/4 个元素，时间复杂度为 O(n)。
+
+## 致敬来源
+
+本题参考自 [JavaGuide](https://github.com/Snailclimb/JavaGuide)，文件路径：`java/collection/linkedlist-source-code.md`。
+请在正式使用前重新撰写以避免版权问题。

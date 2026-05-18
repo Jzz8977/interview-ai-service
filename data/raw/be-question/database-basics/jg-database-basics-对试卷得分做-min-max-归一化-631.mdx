@@ -1,0 +1,125 @@
+---
+id: jg-database-basics-对试卷得分做-min-max-归一化-631
+title: 对试卷得分做 min-max 归一化
+direction: java
+category: database-basics
+difficulty: L2
+tags: [database-basics]
+source_repo: Snailclimb/JavaGuide
+source_file: database/sql/sql-questions-04.md
+key_points: []   # TODO: 用 LLM 生成评分参考点
+status: draft    # draft | reviewed | published
+---
+
+## 题目
+
+对试卷得分做 min-max 归一化
+
+## 参考答案
+
+**描述**：
+
+现有试卷信息表 `examination_info`（`exam_id` 试卷 ID, `tag` 试卷类别, `difficulty` 试卷难度, `duration` 考试时长, `release_time` 发布时间）：
+
+| id  | exam_id | tag    | difficulty | duration | release_time        |
+| --- | ------- | ------ | ---------- | -------- | ------------------- |
+| 1   | 9001    | SQL    | hard       | 60       | 2020-01-01 10:00:00 |
+| 2   | 9002    | C++    | hard       | 80       | 2020-01-01 10:00:00 |
+| 3   | 9003    | 算法   | hard       | 80       | 2020-01-01 10:00:00 |
+| 4   | 9004    | PYTHON | medium     | 70       | 2020-01-01 10:00:00 |
+
+试卷作答记录表 `exam_record`（`uid` 用户 ID, `exam_id` 试卷 ID, `start_time` 开始作答时间, `submit_time` 交卷时间, `score` 得分）：
+
+| id  | uid  | exam_id | start_time          | submit_time         | score  |
+| --- | ---- | ------- | ------------------- | ------------------- | ------ |
+| 6   | 1003 | 9001    | 2020-01-02 12:01:01 | 2020-01-02 12:31:01 | 68     |
+| 9   | 1001 | 9001    | 2020-01-02 10:01:01 | 2020-01-02 10:31:01 | 89     |
+| 1   | 1001 | 9001    | 2020-01-01 09:01:01 | 2020-01-01 09:21:59 | 90     |
+| 12  | 1002 | 9002    | 2021-05-05 18:01:01 | (NULL)              | (NULL) |
+| 3   | 1004 | 9002    | 2020-01-01 12:01:01 | 2020-01-01 12:11:01 | 60     |
+| 2   | 1003 | 9002    | 2020-01-01 19:01:01 | 2020-01-01 19:30:01 | 75     |
+| 7   | 1001 | 9002    | 2020-01-02 12:01:01 | 2020-01-02 12:43:01 | 81     |
+| 10  | 1002 | 9002    | 2020-01-01 12:11:01 | 2020-01-01 12:31:01 | 83     |
+| 4   | 1003 | 9002    | 2020-01-01 12:01:01 | 2020-01-01 12:41:01 | 90     |
+| 5   | 1002 | 9002    | 2020-01-02 19:01:01 | 2020-01-02 19:32:00 | 90     |
+| 11  | 1002 | 9004    | 2021-09-06 12:01:01 | (NULL)              | (NULL) |
+| 8   | 1001 | 9005    | 2020-01-02 12:11:01 | (NULL)              | (NULL) |
+
+在物理学及统计学数据计算时，有个概念叫 min-max 标准化，也被称为离差标准化，是对原始数据的线性变换，使结果值映射到[0 - 1]之间。
+
+转换函数为：
+
+![](https://oss.javaguide.cn/github/javaguide/database/sql/29A377601170AB822322431FCDF7EDFE.png)
+
+请你将用户作答高难度试卷的得分在每份试卷作答记录内执行 min-max 归一化后缩放到[0,100]区间，并输出用户 ID、试卷 ID、归一化后分数平均值；最后按照试卷 ID 升序、归一化分数降序输出。（注：得分区间默认为[0,100]，如果某个试卷作答记录中只有一个得分，那么无需使用公式，归一化并缩放后分数仍为原分数）。
+
+由示例数据结果输出如下：
+
+| uid  | exam_id | avg_new_score |
+| ---- | ------- | ------------- |
+| 1001 | 9001    | 98            |
+| 1003 | 9001    | 0             |
+| 1002 | 9002    | 88            |
+| 1003 | 9002    | 75            |
+| 1001 | 9002    | 70            |
+| 1004 | 9002    | 0             |
+
+解释：高难度试卷有 9001、9002、9003；
+
+作答了 9001 的记录有 3 条，分数分别为 68、89、90，按给定公式归一化后分数为：0、95、100，而后两个得分都是用户 1001 作答的，因此用户 1001 对试卷 9001 的新得分为(95+100)/2≈98（只保留整数部分），用户 1003 对于试卷 9001 的新得分为 0。最后结果按照试卷 ID 升序、归一化分数降序输出。
+
+**思路：**
+
+注意点：
+
+1. 将高难度的试卷，按每类试卷的得分，利用 max/min (col) over()窗口函数求得各组内最大最小值，然后进行归一化公式计算，缩放区间为[0,100]，即 min_max\*100
+2. 若某类试卷只有一个得分，则无需使用归一化公式，因只有一个分 max_score=min_score,score，公式后结果可能会变成 0。
+3. 最后结果按 uid、exam_id 分组求归一化后均值，score 为 NULL 的要过滤掉。
+
+最后就是仔细看上面公式 （说实话，这题看起来就很绕）
+
+**答案**：
+
+```sql
+SELECT
+  uid,
+  exam_id,
+  round(sum(min_max) / count(score), 0) AS avg_new_score
+FROM
+  (
+    SELECT
+      *,
+      IF (
+        max_score = min_score,
+        score,
+        (score - min_score) / (max_score - min_score) * 100
+      ) AS min_max
+    FROM
+      (
+        SELECT
+          uid,
+          a.exam_id,
+          score,
+          max(score) over (PARTITION BY a.exam_id) AS max_score,
+          min(score) over (PARTITION BY a.exam_id) AS min_score
+        FROM
+          exam_record a
+          LEFT JOIN examination_info b USING (exam_id)
+        WHERE
+          difficulty = 'hard'
+      ) t
+    WHERE
+      score IS NOT NULL
+  ) t1
+GROUP BY
+  uid,
+  exam_id
+ORDER BY
+  exam_id ASC,
+  avg_new_score DESC;
+```
+
+## 致敬来源
+
+本题参考自 [JavaGuide](https://github.com/Snailclimb/JavaGuide)，文件路径：`database/sql/sql-questions-04.md`。
+请在正式使用前重新撰写以避免版权问题。

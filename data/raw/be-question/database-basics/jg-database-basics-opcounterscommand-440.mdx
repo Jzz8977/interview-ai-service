@@ -1,0 +1,28 @@
+---
+id: jg-database-basics-opcounterscommand-440
+title: "`OpCountersCommand`"
+direction: java
+category: database-basics
+difficulty: L2
+tags: [database-basics]
+source_repo: Snailclimb/JavaGuide
+source_file: database/mongodb/mongodb-questions-01.md
+key_points: []   # TODO: 用 LLM 生成评分参考点
+status: draft    # draft | reviewed | published
+---
+
+## 题目
+
+`OpCountersCommand`
+
+## 参考答案
+
+Amazon DocumentDB 的`OpCountersCommand`行为偏离于 MongoDB 的`opcounters.command` 如下：
+
+- MongoDB 的`opcounters.command` 计入除插入、更新和删除之外的所有命令，而 Amazon DocumentDB 的 `OpCountersCommand` 也排除 `find` 命令。
+- Amazon DocumentDB 将内部命令（例如`getCloudWatchMetricsV2`）对 `OpCountersCommand` 计入。
+
+## 致敬来源
+
+本题参考自 [JavaGuide](https://github.com/Snailclimb/JavaGuide)，文件路径：`database/mongodb/mongodb-questions-01.md`。
+请在正式使用前重新撰写以避免版权问题。

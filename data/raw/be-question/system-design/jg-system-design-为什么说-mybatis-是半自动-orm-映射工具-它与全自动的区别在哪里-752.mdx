@@ -1,0 +1,31 @@
+---
+id: jg-system-design-为什么说-mybatis-是半自动-orm-映射工具-它与全自动的区别在哪里-752
+title: 为什么说 MyBatis 是半自动 ORM 映射工具？它与全自动的区别在哪里？
+direction: java
+category: system-design
+difficulty: L4
+tags: [system-design]
+source_repo: Snailclimb/JavaGuide
+source_file: system-design/framework/mybatis/mybatis-interview.md
+key_points: []   # TODO: 用 LLM 生成评分参考点
+status: draft    # draft | reviewed | published
+---
+
+## 题目
+
+为什么说 MyBatis 是半自动 ORM 映射工具？它与全自动的区别在哪里？
+
+## 参考答案
+
+注：我出的
+
+答：Hibernate 属于全自动 ORM 映射工具，使用 Hibernate 查询关联对象或者关联集合对象时，可以根据对象关系模型直接获取，所以它是全自动的。而 MyBatis 在查询关联对象或关联集合对象时，需要手动编写 sql 来完成，所以，称之为半自动 ORM 映射工具。
+
+面试题看似都很简单，但是想要能正确回答上来，必定是研究过源码且深入的人，而不是仅会使用的人或者用的很熟的人，以上所有面试题及其答案所涉及的内容，在我的 MyBatis 系列博客中都有详细讲解和原理分析。
+
+<!-- @include: @article-footer.snippet.md -->
+
+## 致敬来源
+
+本题参考自 [JavaGuide](https://github.com/Snailclimb/JavaGuide)，文件路径：`system-design/framework/mybatis/mybatis-interview.md`。
+请在正式使用前重新撰写以避免版权问题。

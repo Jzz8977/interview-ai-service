@@ -1,0 +1,70 @@
+---
+id: jg-java-concurrent-stampedlock-是什么-185
+title: StampedLock 是什么？
+direction: java
+category: java-concurrent
+difficulty: L4
+tags: [java-concurrent, lock, aqs]
+source_repo: Snailclimb/JavaGuide
+source_file: java/concurrent/java-concurrent-questions-02.md
+key_points: []   # TODO: 用 LLM 生成评分参考点
+status: draft    # draft | reviewed | published
+---
+
+## 题目
+
+StampedLock 是什么？
+
+## 参考答案
+
+`StampedLock` 是 JDK 1.8 引入的性能更好的读写锁，不可重入且不支持条件变量 `Condition`。
+
+不同于一般的 `Lock` 类，`StampedLock` 并不是直接实现 `Lock`或 `ReadWriteLock`接口，而是基于 **CLH 锁** 独立实现的（AQS 也是基于这玩意）。
+
+```java
+public class StampedLock implements java.io.Serializable {
+}
+```
+
+`StampedLock` 提供了三种模式的读写控制模式：读锁、写锁和乐观读。
+
+- **写锁**：独占锁，一把锁只能被一个线程获得。当一个线程获取写锁后，其他请求读锁和写锁的线程必须等待。类似于 `ReentrantReadWriteLock` 的写锁，不过这里的写锁是不可重入的。
+- **读锁** （悲观读）：共享锁，没有线程获取写锁的情况下，多个线程可以同时持有读锁。如果己经有线程持有写锁，则其他线程请求获取该读锁会被阻塞。类似于 `ReentrantReadWriteLock` 的读锁，不过这里的读锁是不可重入的。
+- **乐观读**：允许多个线程获取乐观读以及读锁。同时允许一个写线程获取写锁。
+
+另外，`StampedLock` 还支持这三种锁在一定条件下进行相互转换 。
+
+```java
+long tryConvertToWriteLock(long stamp){}
+long tryConvertToReadLock(long stamp){}
+long tryConvertToOptimisticRead(long stamp){}
+```
+
+`StampedLock` 在获取锁的时候会返回一个 long 型的数据戳，该数据戳用于稍后的锁释放参数，如果返回的数据戳为 0 则表示锁获取失败。当前线程持有了锁再次获取锁还是会返回一个新的数据戳，这也是`StampedLock`不可重入的原因。
+
+```java
+// 写锁
+public long writeLock() {
+    long s, next;  // bypass acquireWrite in fully unlocked case only
+    return ((((s = state) & ABITS) == 0L &&
+             U.compareAndSwapLong(this, STATE, s, next = s + WBIT)) ?
+            next : acquireWrite(false, 0L));
+}
+// 读锁
+public long readLock() {
+    long s = state, next;  // bypass acquireRead on common uncontended case
+    return ((whead == wtail && (s & ABITS) < RFULL &&
+             U.compareAndSwapLong(this, STATE, s, next = s + RUNIT)) ?
+            next : acquireRead(false, 0L));
+}
+// 乐观读
+public long tryOptimisticRead() {
+    long s;
+    return (((s = state) & WBIT) == 0L) ? (s & SBITS) : 0L;
+}
+```
+
+## 致敬来源
+
+本题参考自 [JavaGuide](https://github.com/Snailclimb/JavaGuide)，文件路径：`java/concurrent/java-concurrent-questions-02.md`。
+请在正式使用前重新撰写以避免版权问题。

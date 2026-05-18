@@ -1,0 +1,25 @@
+---
+id: jg-network-dns-flood-是什么-662
+title: DNS Flood 是什么？
+direction: common
+category: network
+difficulty: L2
+tags: [network, dns]
+source_repo: Snailclimb/JavaGuide
+source_file: cs-basics/network/network-attack-means.md
+key_points: []   # TODO: 用 LLM 生成评分参考点
+status: draft    # draft | reviewed | published
+---
+
+## 题目
+
+DNS Flood 是什么？
+
+## 参考答案
+
+域名系统（DNS）服务器是互联网的“电话簿”；互联网设备通过这些服务器来查找特定 Web 服务器以便访问互联网内容。DNS Flood 攻击是一种分布式拒绝服务（DDoS）攻击，攻击者用大量流量淹没某个域的 DNS 服务器，以尝试中断该域的 DNS 解析。如果用户无法找到电话簿，就无法查找到用于调用特定资源的地址。通过中断 DNS 解析，DNS Flood 攻击将破坏网站、API 或 Web 应用程序响应合法流量的能力。很难将 DNS Flood 攻击与正常的大流量区分开来，因为这些大规模流量往往来自多个唯一地址，查询该域的真实记录，模仿合法流量。
+
+## 致敬来源
+
+本题参考自 [JavaGuide](https://github.com/Snailclimb/JavaGuide)，文件路径：`cs-basics/network/network-attack-means.md`。
+请在正式使用前重新撰写以避免版权问题。

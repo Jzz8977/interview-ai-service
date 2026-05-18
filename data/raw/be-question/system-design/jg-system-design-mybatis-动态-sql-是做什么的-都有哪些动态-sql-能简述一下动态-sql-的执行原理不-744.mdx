@@ -1,0 +1,39 @@
+---
+id: jg-system-design-mybatis-动态-sql-是做什么的-都有哪些动态-sql-能简述一下动态-sql-的执行原理不-744
+title: MyBatis 动态 sql 是做什么的？都有哪些动态 sql？能简述一下动态 sql 的执行原理不？
+direction: java
+category: system-design
+difficulty: L4
+tags: [system-design]
+source_repo: Snailclimb/JavaGuide
+source_file: system-design/framework/mybatis/mybatis-interview.md
+key_points: []   # TODO: 用 LLM 生成评分参考点
+status: draft    # draft | reviewed | published
+---
+
+## 题目
+
+MyBatis 动态 sql 是做什么的？都有哪些动态 sql？能简述一下动态 sql 的执行原理不？
+
+## 参考答案
+
+注：我出的。
+
+答：MyBatis 动态 sql 可以让我们在 xml 映射文件内，以标签的形式编写动态 sql，完成逻辑判断和动态拼接 sql 的功能。其执行原理为，使用 OGNL 从 sql 参数对象中计算表达式的值，根据表达式的值动态拼接 sql，以此来完成动态 sql 的功能。
+
+MyBatis 提供了 9 种动态 sql 标签:
+
+- `<if></if>`
+- `<where></where>(trim,set)`
+- `<choose></choose>（when, otherwise）`
+- `<foreach></foreach>`
+- `<bind/>`
+
+关于 MyBatis 动态 SQL 的详细介绍，请看这篇文章：[Mybatis 系列全解（八）：Mybatis 的 9 大动态 SQL 标签你知道几个？](https://segmentfault.com/a/1190000039335704) 。
+
+关于这些动态 SQL 的具体使用方法，请看这篇文章：[Mybatis【13】-- Mybatis 动态 sql 标签怎么使用？](https://cloud.tencent.com/developer/article/1943349)
+
+## 致敬来源
+
+本题参考自 [JavaGuide](https://github.com/Snailclimb/JavaGuide)，文件路径：`system-design/framework/mybatis/mybatis-interview.md`。
+请在正式使用前重新撰写以避免版权问题。

@@ -1,0 +1,34 @@
+---
+id: jg-high-availability-什么是超时机制-834
+title: 什么是超时机制？
+direction: java
+category: high-availability
+difficulty: L2
+tags: [high-availability]
+source_repo: Snailclimb/JavaGuide
+source_file: high-availability/timeout-and-retry.md
+key_points: []   # TODO: 用 LLM 生成评分参考点
+status: draft    # draft | reviewed | published
+---
+
+## 题目
+
+什么是超时机制？
+
+## 参考答案
+
+**超时机制** 说的是当一个请求超过指定的时间（比如 1s）还没有被处理的话，这个请求就会直接被取消并抛出指定的异常或者错误（比如 `504 Gateway Timeout`）。
+
+我们平时接触到的超时可以简单分为下面 2 种：
+
+| 超时类型                       | 说明                                                       | 建议值          |
+| ------------------------------ | ---------------------------------------------------------- | --------------- |
+| **连接超时（ConnectTimeout）** | 客户端与服务端建立连接的最长等待时间                       | 1000ms ~ 5000ms |
+| **读取超时（ReadTimeout）**    | 客户端和服务端已建立连接后，等待服务端处理完请求的最长时间 | 1000ms ~ 3000ms |
+
+实际项目中，我们关注比较多的还是 **读取超时**。一些连接池客户端框架中可能还会有 **获取连接超时** 和 **空闲连接清理超时**。
+
+## 致敬来源
+
+本题参考自 [JavaGuide](https://github.com/Snailclimb/JavaGuide)，文件路径：`high-availability/timeout-and-retry.md`。
+请在正式使用前重新撰写以避免版权问题。

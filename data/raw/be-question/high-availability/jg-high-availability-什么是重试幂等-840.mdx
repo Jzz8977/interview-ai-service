@@ -1,0 +1,38 @@
+---
+id: jg-high-availability-什么是重试幂等-840
+title: 什么是重试幂等？
+direction: java
+category: high-availability
+difficulty: L2
+tags: [high-availability, lock, index]
+source_repo: Snailclimb/JavaGuide
+source_file: high-availability/timeout-and-retry.md
+key_points: []   # TODO: 用 LLM 生成评分参考点
+status: draft    # draft | reviewed | published
+---
+
+## 题目
+
+什么是重试幂等？
+
+## 参考答案
+
+超时和重试机制在实际项目中使用的话，需要注意保证 **同一个请求没有被多次执行**。
+
+什么情况下会出现一个请求被多次执行呢？客户端等待服务端完成请求完成超时但此时服务端已经执行了请求，只是由于短暂的网络波动导致响应在发送给客户端的过程中延迟了。
+
+> 举个例子：用户支付购买某个课程，结果用户支付的请求由于重试的问题导致用户购买同一门课程支付了两次。对于这种情况，我们在执行用户购买课程的请求的时候需要判断一下用户是否已经购买过。这样的话，就不会因为重试的问题导致重复购买了。
+
+实现幂等的常见方法：
+
+| 方法               | 说明                                   | 适用场景         |
+| ------------------ | -------------------------------------- | ---------------- |
+| **唯一请求 ID**    | 每个请求携带唯一 ID，服务端去重        | 通用场景         |
+| **数据库唯一约束** | 利用数据库唯一索引防止重复插入         | 创建类操作       |
+| **乐观锁**         | 通过版本号控制更新                     | 更新类操作       |
+| **状态机**         | 通过状态流转控制，已处理的状态不再处理 | 订单、支付等场景 |
+
+## 致敬来源
+
+本题参考自 [JavaGuide](https://github.com/Snailclimb/JavaGuide)，文件路径：`high-availability/timeout-and-retry.md`。
+请在正式使用前重新撰写以避免版权问题。

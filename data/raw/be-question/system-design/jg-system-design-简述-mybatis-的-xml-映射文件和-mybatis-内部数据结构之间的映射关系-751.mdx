@@ -1,0 +1,27 @@
+---
+id: jg-system-design-简述-mybatis-的-xml-映射文件和-mybatis-内部数据结构之间的映射关系-751
+title: 简述 MyBatis 的 xml 映射文件和 MyBatis 内部数据结构之间的映射关系？
+direction: java
+category: system-design
+difficulty: L2
+tags: [system-design]
+source_repo: Snailclimb/JavaGuide
+source_file: system-design/framework/mybatis/mybatis-interview.md
+key_points: []   # TODO: 用 LLM 生成评分参考点
+status: draft    # draft | reviewed | published
+---
+
+## 题目
+
+简述 MyBatis 的 xml 映射文件和 MyBatis 内部数据结构之间的映射关系？
+
+## 参考答案
+
+注：我出的
+
+答：MyBatis 将所有 xml 配置信息都封装到 All-In-One 重量级对象 Configuration 内部。在 xml 映射文件中， `<parameterMap>` 标签会被解析为 `ParameterMap` 对象，其每个子元素会被解析为 ParameterMapping 对象。 `<resultMap>` 标签会被解析为 `ResultMap` 对象，其每个子元素会被解析为 `ResultMapping` 对象。每一个 `<select>、<insert>、<update>、<delete>` 标签均会被解析为 `MappedStatement` 对象，标签内的 sql 会被解析为 BoundSql 对象。
+
+## 致敬来源
+
+本题参考自 [JavaGuide](https://github.com/Snailclimb/JavaGuide)，文件路径：`system-design/framework/mybatis/mybatis-interview.md`。
+请在正式使用前重新撰写以避免版权问题。

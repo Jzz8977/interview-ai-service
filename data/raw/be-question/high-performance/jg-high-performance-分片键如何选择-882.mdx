@@ -1,0 +1,32 @@
+---
+id: jg-high-performance-分片键如何选择-882
+title: 分片键如何选择？
+direction: java
+category: high-performance
+difficulty: L3
+tags: [high-performance]
+source_repo: Snailclimb/JavaGuide
+source_file: high-performance/read-and-write-separation-and-library-subtable.md
+key_points: []   # TODO: 用 LLM 生成评分参考点
+status: draft    # draft | reviewed | published
+---
+
+## 题目
+
+分片键如何选择？
+
+## 参考答案
+
+分片键（Sharding Key）是数据分片的关键字段。分片键的选择非常重要，它关系着数据的分布和查询效率。一般来说，分片键应该具备以下特点：
+
+- 具有共性，即能够覆盖绝大多数的查询场景，尽量减少单次查询所涉及的分片数量，降低数据库压力；
+- 具有离散性，即能够将数据均匀地分散到各个分片上，避免数据倾斜和热点问题；
+- 具有稳定性，即分片键的值不会发生变化，避免数据迁移和一致性问题；
+- 具有扩展性，即能够支持分片的动态增加和减少，避免数据重新分片的开销。
+
+实际项目中，分片键很难满足上面提到的所有特点，需要权衡一下。并且，分片键可以是表中多个字段的组合，例如取用户 ID 后四位作为订单 ID 后缀。
+
+## 致敬来源
+
+本题参考自 [JavaGuide](https://github.com/Snailclimb/JavaGuide)，文件路径：`high-performance/read-and-write-separation-and-library-subtable.md`。
+请在正式使用前重新撰写以避免版权问题。

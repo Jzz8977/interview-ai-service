@@ -1,0 +1,108 @@
+---
+id: jg-java-concurrent-独占模式与共享模式的深入对比-148
+title: 独占模式与共享模式的深入对比
+direction: java
+category: java-concurrent
+difficulty: L4
+tags: [java-concurrent, aqs]
+source_repo: Snailclimb/JavaGuide
+source_file: java/concurrent/aqs.md
+key_points: []   # TODO: 用 LLM 生成评分参考点
+status: draft    # draft | reviewed | published
+---
+
+## 题目
+
+独占模式与共享模式的深入对比
+
+## 参考答案
+
+上面简要介绍了 AQS 的两种资源共享方式，下面从多个维度对独占模式和共享模式进行系统对比，帮助更深入地理解二者的差异。
+
+#### 特性对比
+
+| 对比维度               | 独占模式（Exclusive）                            | 共享模式（Share）                                                                                    |
+| ---------------------- | ------------------------------------------------ | ---------------------------------------------------------------------------------------------------- |
+| **并发度**             | 同一时刻只有一个线程能获取到资源                 | 同一时刻可以有多个线程同时获取到资源                                                                 |
+| **获取资源入口**       | `acquire(int arg)`                               | `acquireShared(int arg)`                                                                             |
+| **释放资源入口**       | `release(int arg)`                               | `releaseShared(int arg)`                                                                             |
+| **需要重写的模板方法** | `tryAcquire(int)` / `tryRelease(int)`            | `tryAcquireShared(int)` / `tryReleaseShared(int)`                                                    |
+| **tryXxx 返回值**      | `boolean`，`true` 表示获取/释放成功              | `int`（获取时），负数表示失败，0 表示成功但无剩余资源，正数表示成功且有剩余资源；`boolean`（释放时） |
+| **唤醒后继节点**       | 释放资源时唤醒一个后继节点                       | 获取资源成功后，如果还有剩余资源，会继续唤醒后续节点（传播唤醒）                                     |
+| **Node 类型标识**      | `Node.EXCLUSIVE`（`null`）                       | `Node.SHARED`（一个静态的 `Node` 实例）                                                              |
+| **典型实现**           | `ReentrantLock`、`ReentrantReadWriteLock` 的写锁 | `Semaphore`、`CountDownLatch`、`ReentrantReadWriteLock` 的读锁                                       |
+
+#### `state` 在不同同步器中的语义
+
+AQS 中的 `state` 是一个通用的同步状态变量，不同的同步器赋予它不同的含义：
+
+| 同步器                   | 模式        | `state` 的语义                                                                    |
+| ------------------------ | ----------- | --------------------------------------------------------------------------------- |
+| `ReentrantLock`          | 独占        | 表示锁的重入次数。`state == 0` 表示锁空闲；`state > 0` 表示锁被持有，值为重入次数 |
+| `ReentrantReadWriteLock` | 独占 + 共享 | 高 16 位表示读锁的持有数量（共享），低 16 位表示写锁的重入次数（独占）            |
+| `Semaphore`              | 共享        | 表示可用许可证的数量。每次 `acquire()` 减少，`release()` 增加                     |
+| `CountDownLatch`         | 共享        | 表示需要等待的计数。每次 `countDown()` 减 1，到 0 时唤醒所有等待线程              |
+
+下面通过一个代码示例来直观感受独占模式和共享模式在使用上的区别：
+
+```java
+import java.util.concurrent.Semaphore;
+import java.util.concurrent.locks.ReentrantLock;
+
+public class ExclusiveVsSharedDemo {
+    public static void main(String[] args) {
+        // 独占模式：同一时刻只有 1 个线程能进入临界区
+        ReentrantLock lock = new ReentrantLock();
+
+        // 共享模式：同一时刻最多 3 个线程能进入临界区
+        Semaphore semaphore = new Semaphore(3);
+
+        // 独占模式示例
+        Runnable exclusiveTask = () -> {
+            lock.lock();
+            try {
+                System.out.println(Thread.currentThread().getName()
+                        + " 获取到独占锁，正在执行...");
+                Thread.sleep(500);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            } finally {
+                lock.unlock();
+            }
+        };
+
+        // 共享模式示例
+        Runnable sharedTask = () -> {
+            try {
+                semaphore.acquire();
+                System.out.println(Thread.currentThread().getName()
+                        + " 获取到许可证，正在执行...");
+                Thread.sleep(500);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            } finally {
+                semaphore.release();
+            }
+        };
+
+        System.out.println("=== 独占模式（ReentrantLock）===");
+        for (int i = 0; i < 5; i++) {
+            new Thread(exclusiveTask, "独占线程-" + i).start();
+        }
+
+        try { Thread.sleep(3000); } catch (InterruptedException e) { }
+
+        System.out.println("\n=== 共享模式（Semaphore）===");
+        for (int i = 0; i < 5; i++) {
+            new Thread(sharedTask, "共享线程-" + i).start();
+        }
+    }
+}
+```
+
+运行上面的代码可以观察到：独占模式下 5 个线程严格按顺序一个一个执行，而共享模式下最多有 3 个线程同时执行。
+
+## 致敬来源
+
+本题参考自 [JavaGuide](https://github.com/Snailclimb/JavaGuide)，文件路径：`java/concurrent/aqs.md`。
+请在正式使用前重新撰写以避免版权问题。

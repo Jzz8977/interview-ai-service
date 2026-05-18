@@ -1,0 +1,41 @@
+---
+id: jg-database-basics-返回更高价格的产品-564
+title: 返回更高价格的产品
+direction: java
+category: database-basics
+difficulty: L2
+tags: [database-basics]
+source_repo: Snailclimb/JavaGuide
+source_file: database/sql/sql-questions-01.md
+key_points: []   # TODO: 用 LLM 生成评分参考点
+status: draft    # draft | reviewed | published
+---
+
+## 题目
+
+返回更高价格的产品
+
+## 参考答案
+
+有表 `Products`：
+
+| prod_id | prod_name      | prod_price |
+| ------- | -------------- | ---------- |
+| a0018   | sockets        | 9.49       |
+| a0019   | iphone13       | 600        |
+| b0019   | gucci t-shirts | 1000       |
+
+【问题】编写 SQL 语句，从 `Products` 表中检索产品 ID（`prod_id`）和产品名称（`prod_name`），只返回价格为 9 美元或更高的产品。
+
+答案：
+
+```sql
+SELECT prod_id, prod_name
+FROM Products
+WHERE prod_price >= 9
+```
+
+## 致敬来源
+
+本题参考自 [JavaGuide](https://github.com/Snailclimb/JavaGuide)，文件路径：`database/sql/sql-questions-01.md`。
+请在正式使用前重新撰写以避免版权问题。

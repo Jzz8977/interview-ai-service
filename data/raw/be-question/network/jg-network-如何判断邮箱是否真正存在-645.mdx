@@ -1,0 +1,40 @@
+---
+id: jg-network-如何判断邮箱是否真正存在-645
+title: 如何判断邮箱是否真正存在？
+direction: common
+category: network
+difficulty: L3
+tags: [network]
+source_repo: Snailclimb/JavaGuide
+source_file: cs-basics/network/application-layer-protocol.md
+key_points: []   # TODO: 用 LLM 生成评分参考点
+status: draft    # draft | reviewed | published
+---
+
+## 题目
+
+如何判断邮箱是否真正存在？
+
+## 参考答案
+
+一些场景下，我们可能需要判断某个邮箱地址是否真实存在。常见思路是基于 SMTP 做探测：
+
+1. 查询邮箱域名对应的 MX 记录，找到邮件服务器。
+2. 尝试连接目标邮件服务器。
+3. 使用 SMTP 命令模拟投递流程。
+4. 根据服务器返回结果判断邮箱地址是否可能存在。
+
+不过，这种方式并不总是可靠。
+
+很多邮件服务商为了防止垃圾邮件、撞库和隐私泄露，会屏蔽邮箱存在性探测，或者统一返回模糊结果。因此，SMTP 探测只能作为参考，不能 100% 判断邮箱一定存在或不存在。
+
+推荐几个在线邮箱有效性检测工具：
+
+1. <https://verify-email.org/>
+2. <http://tool.chacuo.net/mailverify>
+3. <https://www.emailcamel.com/>
+
+## 致敬来源
+
+本题参考自 [JavaGuide](https://github.com/Snailclimb/JavaGuide)，文件路径：`cs-basics/network/application-layer-protocol.md`。
+请在正式使用前重新撰写以避免版权问题。

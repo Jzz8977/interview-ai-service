@@ -1,0 +1,33 @@
+---
+id: jg-java-concurrent-happens-before-常见规则有哪些-谈谈你的理解-228
+title: happens-before 常见规则有哪些？谈谈你的理解？
+direction: java
+category: java-concurrent
+difficulty: L2
+tags: [java-concurrent, lock, volatile, jvm]
+source_repo: Snailclimb/JavaGuide
+source_file: java/concurrent/jmm.md
+key_points: []   # TODO: 用 LLM 生成评分参考点
+status: draft    # draft | reviewed | published
+---
+
+## 题目
+
+happens-before 常见规则有哪些？谈谈你的理解？
+
+## 参考答案
+
+happens-before 的规则就 8 条，说多不多，重点了解下面列举的 5 条即可。全记是不可能的，很快就忘记了，意义不大，随时查阅即可。
+
+1. **程序顺序规则**：一个线程内，按照代码顺序，书写在前面的操作 happens-before 于书写在后面的操作；
+2. **解锁规则**：解锁 happens-before 于加锁；
+3. **volatile 变量规则**：对一个 volatile 变量的写操作 happens-before 于后面对这个 volatile 变量的读操作。说白了就是对 volatile 变量的写操作的结果对于发生于其后的任何操作都是可见的。
+4. **传递规则**：如果 A happens-before B，且 B happens-before C，那么 A happens-before C；
+5. **线程启动规则**：Thread 对象的 `start()`方法 happens-before 于此线程的每一个动作。
+
+如果两个操作不满足上述任意一个 happens-before 规则，那么这两个操作就没有顺序的保障，JVM 可以对这两个操作进行重排序。
+
+## 致敬来源
+
+本题参考自 [JavaGuide](https://github.com/Snailclimb/JavaGuide)，文件路径：`java/concurrent/jmm.md`。
+请在正式使用前重新撰写以避免版权问题。

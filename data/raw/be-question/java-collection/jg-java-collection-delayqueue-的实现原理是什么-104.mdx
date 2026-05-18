@@ -1,0 +1,25 @@
+---
+id: jg-java-collection-delayqueue-的实现原理是什么-104
+title: DelayQueue 的实现原理是什么？
+direction: java
+category: java-collection
+difficulty: L4
+tags: [java-collection, lock]
+source_repo: Snailclimb/JavaGuide
+source_file: java/collection/delayqueue-source-code.md
+key_points: []   # TODO: 用 LLM 生成评分参考点
+status: draft    # draft | reviewed | published
+---
+
+## 题目
+
+DelayQueue 的实现原理是什么？
+
+## 参考答案
+
+`DelayQueue` 底层是使用优先队列 `PriorityQueue` 来存储元素，而 `PriorityQueue` 采用二叉小顶堆的思想确保值小的元素排在最前面，这就使得 `DelayQueue` 对于延迟任务优先级的管理就变得十分方便了。同时 `DelayQueue` 为了保证线程安全还用到了可重入锁 `ReentrantLock`,确保单位时间内只有一个线程可以操作延迟队列。最后，为了实现多线程之间等待和唤醒的交互效率，`DelayQueue` 还用到了 `Condition`，通过 `Condition` 的 `await` 和 `signal` 方法完成多线程之间的等待唤醒。
+
+## 致敬来源
+
+本题参考自 [JavaGuide](https://github.com/Snailclimb/JavaGuide)，文件路径：`java/collection/delayqueue-source-code.md`。
+请在正式使用前重新撰写以避免版权问题。

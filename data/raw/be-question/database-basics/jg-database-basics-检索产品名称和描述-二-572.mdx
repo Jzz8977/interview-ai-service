@@ -1,0 +1,44 @@
+---
+id: jg-database-basics-检索产品名称和描述-二-572
+title: 检索产品名称和描述（二）
+direction: java
+category: database-basics
+difficulty: L2
+tags: [database-basics]
+source_repo: Snailclimb/JavaGuide
+source_file: database/sql/sql-questions-01.md
+key_points: []   # TODO: 用 LLM 生成评分参考点
+status: draft    # draft | reviewed | published
+---
+
+## 题目
+
+检索产品名称和描述（二）
+
+## 参考答案
+
+`Products` 表如下：
+
+| prod_name | prod_desc      |
+| --------- | -------------- |
+| a0011     | usb            |
+| a0019     | iphone13       |
+| b0019     | gucci t-shirts |
+| c0019     | gucci toy      |
+| d0019     | lego toy       |
+
+【问题】编写 SQL 语句，从 `Products` 表中检索产品名称（`prod_name`）和描述（`prod_desc`），仅返回描述中未出现 `toy` 一词的产品，最后按”产品名称“对结果进行排序。
+
+答案：
+
+```sql
+SELECT prod_name, prod_desc
+FROM Products
+WHERE prod_desc NOT LIKE '%toy%'
+ORDER BY prod_name
+```
+
+## 致敬来源
+
+本题参考自 [JavaGuide](https://github.com/Snailclimb/JavaGuide)，文件路径：`database/sql/sql-questions-01.md`。
+请在正式使用前重新撰写以避免版权问题。

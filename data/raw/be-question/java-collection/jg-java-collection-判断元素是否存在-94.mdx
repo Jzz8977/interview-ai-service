@@ -1,0 +1,55 @@
+---
+id: jg-java-collection-判断元素是否存在-94
+title: 判断元素是否存在
+direction: java
+category: java-collection
+difficulty: L2
+tags: [java-collection, lock]
+source_repo: Snailclimb/JavaGuide
+source_file: java/collection/arrayblockingqueue-source-code.md
+key_points: []   # TODO: 用 LLM 生成评分参考点
+status: draft    # draft | reviewed | published
+---
+
+## 题目
+
+判断元素是否存在
+
+## 参考答案
+
+`ArrayBlockingQueue` 提供了 `contains(Object o)` 来判断指定元素是否存在于队列中。
+
+```java
+public boolean contains(Object o) {
+    //若目标元素为空，则直接返回 false
+    if (o == null) return false;
+    //获取当前队列的元素数组
+    final Object[] items = this.items;
+    //加锁
+    final ReentrantLock lock = this.lock;
+    lock.lock();
+    try {
+        // 如果队列非空
+        if (count > 0) {
+            final int putIndex = this.putIndex;
+            //从队列头部开始遍历
+            int i = takeIndex;
+            do {
+                if (o.equals(items[i]))
+                    return true;
+                if (++i == items.length)
+                    i = 0;
+            } while (i != putIndex);
+        }
+        return false;
+    } finally {
+        //释放锁
+        lock.unlock();
+    }
+}
+```
+
+## 致敬来源
+
+本题参考自 [JavaGuide](https://github.com/Snailclimb/JavaGuide)，文件路径：`java/collection/arrayblockingqueue-source-code.md`。
+请在正式使用前重新撰写以避免版权问题。

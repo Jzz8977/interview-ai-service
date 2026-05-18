@@ -1,0 +1,39 @@
+---
+id: jg-java-features-判断-value-是否为-null-235
+title: 判断 value 是否为 null
+direction: java
+category: java-features
+difficulty: L2
+tags: [java-features]
+source_repo: Snailclimb/JavaGuide
+source_file: java/new-features/java8-common-new-features.md
+key_points: []   # TODO: 用 LLM 生成评分参考点
+status: draft    # draft | reviewed | published
+---
+
+## 题目
+
+判断 value 是否为 null
+
+## 参考答案
+
+```java
+/**
+* value是否为null
+*/
+public boolean isPresent() {
+    return value != null;
+}
+/**
+* 如果value不为null执行consumer.accept
+*/
+public void ifPresent(Consumer<? super T> consumer) {
+   if (value != null)
+    consumer.accept(value);
+}
+```
+
+## 致敬来源
+
+本题参考自 [JavaGuide](https://github.com/Snailclimb/JavaGuide)，文件路径：`java/new-features/java8-common-new-features.md`。
+请在正式使用前重新撰写以避免版权问题。

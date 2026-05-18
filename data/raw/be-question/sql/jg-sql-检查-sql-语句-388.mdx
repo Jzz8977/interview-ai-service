@@ -1,0 +1,70 @@
+---
+id: jg-sql-检查-sql-语句-388
+title: 检查 SQL 语句
+direction: java
+category: sql
+difficulty: L2
+tags: [sql]
+source_repo: Snailclimb/JavaGuide
+source_file: database/sql/sql-questions-01.md
+key_points: []   # TODO: 用 LLM 生成评分参考点
+status: draft    # draft | reviewed | published
+---
+
+## 题目
+
+检查 SQL 语句
+
+## 参考答案
+
+表 `Customers` 含有字段 `cust_name` 顾客名、`cust_contact` 顾客联系方式、`cust_state` 顾客州、`cust_email` 顾客 `email`
+
+| cust_name | cust_contact | cust_state | cust_email        |
+| --------- | ------------ | ---------- | ----------------- |
+| cust10    | 8695192      | MI         | <cust10@cust.com> |
+| cust1     | 8695193      | MI         | <cust1@cust.com>  |
+| cust2     | 8695194      | IL         | <cust2@cust.com>  |
+
+【问题】修正下面错误的 SQL
+
+```sql
+SELECT cust_name, cust_contact, cust_email
+FROM Customers
+WHERE cust_state = 'MI'
+ORDER BY cust_name;
+UNION
+SELECT cust_name, cust_contact, cust_email
+FROM Customers
+WHERE cust_state = 'IL'ORDER BY cust_name;
+```
+
+修正后：
+
+```sql
+SELECT cust_name, cust_contact, cust_email
+FROM Customers
+WHERE cust_state = 'MI'
+UNION
+SELECT cust_name, cust_contact, cust_email
+FROM Customers
+WHERE cust_state = 'IL'
+ORDER BY cust_name;
+```
+
+使用 `union` 组合查询时，只能使用一条 `order by` 字句，他必须位于最后一条 `select` 语句之后
+
+或者直接用 `or` 来做：
+
+```sql
+SELECT cust_name, cust_contact, cust_email
+FROM Customers
+WHERE cust_state = 'MI' or cust_state = 'IL'
+ORDER BY cust_name;
+```
+
+<!-- @include: @article-footer.snippet.md -->
+
+## 致敬来源
+
+本题参考自 [JavaGuide](https://github.com/Snailclimb/JavaGuide)，文件路径：`database/sql/sql-questions-01.md`。
+请在正式使用前重新撰写以避免版权问题。

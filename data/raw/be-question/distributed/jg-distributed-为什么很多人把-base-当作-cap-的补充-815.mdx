@@ -1,0 +1,73 @@
+---
+id: jg-distributed-为什么很多人把-base-当作-cap-的补充-815
+title: 为什么很多人把 BASE 当作 CAP 的补充？
+direction: java
+category: distributed
+difficulty: L4
+tags: [distributed, transaction]
+source_repo: Snailclimb/JavaGuide
+source_file: distributed-system/protocol/cap-and-base-theorem.md
+key_points: []   # TODO: 用 LLM 生成评分参考点
+status: draft    # draft | reviewed | published
+---
+
+## 题目
+
+为什么很多人把 BASE 当作 CAP 的补充？
+
+## 参考答案
+
+这是一个**部分正确但表述不够精确**的说法。更准确的理解是：
+
+1. **BASE 首先是 ACID 的替代品**：从论文标题[《Base: An ACID Alternative》](https://spawn-queue.acm.org/doi/10.1145/1394127.1394128)可以看出，BASE 理论的初衷是解决分布式事务场景下 ACID 过于严格的问题。
+
+2. **BASE 与 CAP 的 AP 架构存在内在联系**：
+
+   - 选择 AP 架构意味着放弃强一致性（C）
+   - 放弃强一致性后，系统如何达到收敛？答案是**最终一致性**
+   - 因此，BASE 理论（特别是最终一致性）是 AP 架构在工程实践中**必须采用**的指导原则
+
+3. **误解产生的根源**：很多人把"BASE 与 AP 相关"误解为"BASE 是 CAP 的补充"。实际上：
+   - **BASE 不是对 CAP 理论的补充或修正**
+   - **BASE 是 AP 架构选择的工程实践指南**——当你选择了 AP，BASE 告诉你如何在工程实践中让系统最终达到一致
+
+**正确的理解**：
+
+```mermaid
+flowchart TB
+    %% 核心语义配色
+    classDef cap fill:#E99151,color:#FFFFFF,stroke:none,rx:10,ry:10
+    classDef base fill:#27AE60,color:#FFFFFF,stroke:none,rx:10,ry:10
+    classDef acid fill:#3498DB,color:#FFFFFF,stroke:none,rx:10,ry:10
+    classDef relation fill:#9B59B6,color:#FFFFFF,stroke:none,rx:10,ry:10
+
+    CAP[CAP 理论<br/>分布式存储系统设计约束]:::cap
+    ACID[ACID 理论<br/>数据库事务完整性]:::acid
+    BASE[BASE 理论<br/>ACID 的分布式替代品]:::base
+
+    CAP -->|AP 架构放弃强一致性| BASE
+    ACID -->|分布式场景放宽| BASE
+
+    CAP -->|约束：不能同时满足 C+A| R1[实践意义]:::relation
+    BASE -->|实现：如何达到最终一致| R1
+
+    R1 --> Result[CAP 告诉我们限制<br/>BASE 告诉我们做法]:::relation
+
+    linkStyle default stroke-width:2px,stroke:#333333,opacity:0.8
+```
+
+| 维度       | CAP 理论                 | BASE 理论                                        |
+| ---------- | ------------------------ | ------------------------------------------------ |
+| 关注领域   | 分布式存储系统（带副本） | 所有分布式系统                                   |
+| 一致性含义 | 数据一致性（副本同步）   | 状态一致性（事务终态）                           |
+| 可用性含义 | 节点故障时系统可用       | 部分节点故障时部分功能可用                       |
+| 核心关系   | -                        | ① ACID 的分布式替代品<br>② AP 架构的工程实践指南 |
+
+> **实践意义**：CAP 告诉我们在 AP 架构下无法保证强一致性，BASE 告诉我们在 AP 架构下如何通过最终一致性让系统达到收敛——两者是**约束与实现**的关系，而非补充关系。
+
+如果说 CAP 是分布式存储系统的设计约束（告诉我们不能做什么），那么 BASE 就是分布式系统（尤其是业务系统）的实践指导（告诉我们如何做）——它告诉我们：**绝大多数应用场景不需要强一致性，通过接受中间态并最终达到一致性，是更务实的选择。**
+
+## 致敬来源
+
+本题参考自 [JavaGuide](https://github.com/Snailclimb/JavaGuide)，文件路径：`distributed-system/protocol/cap-and-base-theorem.md`。
+请在正式使用前重新撰写以避免版权问题。

@@ -1,0 +1,40 @@
+---
+id: jg-java-collection-arraylist-可以添加-null-值吗-115
+title: ArrayList 可以添加 null 值吗？
+direction: java
+category: java-collection
+difficulty: L2
+tags: [java-collection, arraylist]
+source_repo: Snailclimb/JavaGuide
+source_file: java/collection/java-collection-questions-01.md
+key_points: []   # TODO: 用 LLM 生成评分参考点
+status: draft    # draft | reviewed | published
+---
+
+## 题目
+
+ArrayList 可以添加 null 值吗？
+
+## 参考答案
+
+`ArrayList` 中可以存储任何类型的对象，包括 `null` 值。不过，不建议向`ArrayList` 中添加 `null` 值， `null` 值无意义，会让代码难以维护比如忘记做判空处理就会导致空指针异常。
+
+示例代码：
+
+```java
+ArrayList<String> listOfStrings = new ArrayList<>();
+listOfStrings.add(null);
+listOfStrings.add("java");
+System.out.println(listOfStrings);
+```
+
+输出：
+
+```plain
+[null, java]
+```
+
+## 致敬来源
+
+本题参考自 [JavaGuide](https://github.com/Snailclimb/JavaGuide)，文件路径：`java/collection/java-collection-questions-01.md`。
+请在正式使用前重新撰写以避免版权问题。

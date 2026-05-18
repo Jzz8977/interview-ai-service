@@ -1,0 +1,33 @@
+---
+id: jg-system-design-mybatis-都有哪些-executor-执行器-它们之间的区别是什么-749
+title: MyBatis 都有哪些 Executor 执行器？它们之间的区别是什么？
+direction: java
+category: system-design
+difficulty: L2
+tags: [system-design, cache]
+source_repo: Snailclimb/JavaGuide
+source_file: system-design/framework/mybatis/mybatis-interview.md
+key_points: []   # TODO: 用 LLM 生成评分参考点
+status: draft    # draft | reviewed | published
+---
+
+## 题目
+
+MyBatis 都有哪些 Executor 执行器？它们之间的区别是什么？
+
+## 参考答案
+
+注：我出的
+
+答：MyBatis 有三种基本的 `Executor` 执行器：
+
+- **`SimpleExecutor`：** 每执行一次 update 或 select，就开启一个 Statement 对象，用完立刻关闭 Statement 对象。
+- **`ReuseExecutor`：** 执行 update 或 select，以 sql 作为 key 查找 Statement 对象，存在就使用，不存在就创建，用完后，不关闭 Statement 对象，而是放置于 Map<String, Statement>内，供下一次使用。简言之，就是重复使用 Statement 对象。
+- **`BatchExecutor`**：执行 update（没有 select，JDBC 批处理不支持 select），将所有 sql 都添加到批处理中（addBatch()），等待统一执行（executeBatch()），它缓存了多个 Statement 对象，每个 Statement 对象都是 addBatch()完毕后，等待逐一执行 executeBatch()批处理。与 JDBC 批处理相同。
+
+作用范围：`Executor` 的这些特点，都严格限制在 SqlSession 生命周期范围内。
+
+## 致敬来源
+
+本题参考自 [JavaGuide](https://github.com/Snailclimb/JavaGuide)，文件路径：`system-design/framework/mybatis/mybatis-interview.md`。
+请在正式使用前重新撰写以避免版权问题。

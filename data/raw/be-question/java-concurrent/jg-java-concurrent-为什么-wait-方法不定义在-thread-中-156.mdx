@@ -1,0 +1,29 @@
+---
+id: jg-java-concurrent-为什么-wait-方法不定义在-thread-中-156
+title: 为什么 wait() 方法不定义在 Thread 中？
+direction: java
+category: java-concurrent
+difficulty: L4
+tags: [java-concurrent, lock]
+source_repo: Snailclimb/JavaGuide
+source_file: java/concurrent/java-concurrent-questions-01.md
+key_points: []   # TODO: 用 LLM 生成评分参考点
+status: draft    # draft | reviewed | published
+---
+
+## 题目
+
+为什么 wait() 方法不定义在 Thread 中？
+
+## 参考答案
+
+`wait()` 是让获得对象锁的线程实现等待，会自动释放当前线程占有的对象锁。每个对象（`Object`）都拥有对象锁，既然要释放当前线程占有的对象锁并让其进入 WAITING 状态，自然是要操作对应的对象（`Object`）而非当前的线程（`Thread`）。
+
+类似的问题：**为什么 `sleep()` 方法定义在 `Thread` 中？**
+
+因为 `sleep()` 是让当前线程暂停执行，不涉及到对象类，也不需要获得对象锁。
+
+## 致敬来源
+
+本题参考自 [JavaGuide](https://github.com/Snailclimb/JavaGuide)，文件路径：`java/concurrent/java-concurrent-questions-01.md`。
+请在正式使用前重新撰写以避免版权问题。

@@ -1,0 +1,33 @@
+---
+id: jg-redis-使用-redis-实现一个排行榜怎么做-312
+title: 使用 Redis 实现一个排行榜怎么做？
+direction: java
+category: redis
+difficulty: L3
+tags: [redis]
+source_repo: Snailclimb/JavaGuide
+source_file: database/redis/redis-questions-01.md
+key_points: []   # TODO: 用 LLM 生成评分参考点
+status: draft    # draft | reviewed | published
+---
+
+## 题目
+
+使用 Redis 实现一个排行榜怎么做？
+
+## 参考答案
+
+Redis 中有一个叫做 `Sorted Set`（有序集合）的数据类型经常被用在各种排行榜的场景，比如直播间送礼物的排行榜、朋友圈的微信步数排行榜、王者荣耀中的段位排行榜、话题热度排行榜等等。
+
+相关的一些 Redis 命令：`ZRANGE`（从小到大排序）、`ZREVRANGE`（从大到小排序）、`ZREVRANK`（指定元素排名）。
+
+![](https://oss.javaguide.cn/github/javaguide/database/redis/2021060714195385.png)
+
+[《Java 面试指北》](https://javaguide.cn/zhuanlan/java-mian-shi-zhi-bei.html) 的「技术面试题篇」就有一篇文章详细介绍如何使用 Sorted Set 来设计制作一个排行榜，感兴趣的小伙伴可以看看。
+
+![](https://oss.javaguide.cn/github/javaguide/database/redis/image-20220719071115140.png)
+
+## 致敬来源
+
+本题参考自 [JavaGuide](https://github.com/Snailclimb/JavaGuide)，文件路径：`database/redis/redis-questions-01.md`。
+请在正式使用前重新撰写以避免版权问题。

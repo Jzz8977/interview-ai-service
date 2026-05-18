@@ -1,0 +1,64 @@
+---
+id: jg-sql-返回顾客名称和相关订单号-375
+title: 返回顾客名称和相关订单号
+direction: java
+category: sql
+difficulty: L2
+tags: [sql]
+source_repo: Snailclimb/JavaGuide
+source_file: database/sql/sql-questions-01.md
+key_points: []   # TODO: 用 LLM 生成评分参考点
+status: draft    # draft | reviewed | published
+---
+
+## 题目
+
+返回顾客名称和相关订单号
+
+## 参考答案
+
+`Customers` 表有字段顾客名称 `cust_name`、顾客 id `cust_id`
+
+| cust_id  | cust_name |
+| -------- | --------- |
+| cust10   | andy      |
+| cust1    | ben       |
+| cust2    | tony      |
+| cust22   | tom       |
+| cust221  | an        |
+| cust2217 | hex       |
+
+`Orders` 订单信息表，含有字段 `order_num` 订单号、`cust_id` 顾客 id
+
+| order_num | cust_id  |
+| --------- | -------- |
+| a1        | cust10   |
+| a2        | cust1    |
+| a3        | cust2    |
+| a4        | cust22   |
+| a5        | cust221  |
+| a7        | cust2217 |
+
+【问题】编写 SQL 语句，返回 `Customers` 表中的顾客名称（`cust_name`）和 `Orders` 表中的相关订单号（`order_num`），并按顾客名称再按订单号对结果进行升序排序。你可以尝试用两个不同的写法，一个使用简单的等连接语法，另外一个使用 INNER JOIN。
+
+答案：
+
+```sql
+# 隐式内连接
+SELECT c.cust_name, o.order_num
+FROM Customers c,Orders o
+WHERE c.cust_id = o.cust_id
+ORDER BY c.cust_name,o.order_num
+
+# 显式内连接
+SELECT c.cust_name, o.order_num
+FROM Customers c
+INNER JOIN Orders o
+USING(cust_id)
+ORDER BY c.cust_name,o.order_num;
+```
+
+## 致敬来源
+
+本题参考自 [JavaGuide](https://github.com/Snailclimb/JavaGuide)，文件路径：`database/sql/sql-questions-01.md`。
+请在正式使用前重新撰写以避免版权问题。

@@ -1,0 +1,43 @@
+---
+id: jg-sql-确定已售出产品的总数-363
+title: 确定已售出产品的总数
+direction: java
+category: sql
+difficulty: L2
+tags: [sql]
+source_repo: Snailclimb/JavaGuide
+source_file: database/sql/sql-questions-01.md
+key_points: []   # TODO: 用 LLM 生成评分参考点
+status: draft    # draft | reviewed | published
+---
+
+## 题目
+
+确定已售出产品的总数
+
+## 参考答案
+
+`OrderItems` 表代表售出的产品，`quantity` 代表售出商品数量。
+
+| quantity |
+| -------- |
+| 10       |
+| 100      |
+| 1000     |
+| 10001    |
+| 2        |
+| 15       |
+
+【问题】编写 SQL 语句，确定已售出产品的总数。
+
+答案：
+
+```sql
+SELECT Sum(quantity) AS items_ordered
+FROM OrderItems
+```
+
+## 致敬来源
+
+本题参考自 [JavaGuide](https://github.com/Snailclimb/JavaGuide)，文件路径：`database/sql/sql-questions-01.md`。
+请在正式使用前重新撰写以避免版权问题。

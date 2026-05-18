@@ -1,0 +1,30 @@
+---
+id: jg-high-availability-隔离策略对比-833
+title: 隔离策略对比
+direction: java
+category: high-availability
+difficulty: L2
+tags: [high-availability, thread-pool, gc, memory]
+source_repo: Snailclimb/JavaGuide
+source_file: high-availability/fallback-and-circuit-breaker.md
+key_points: []   # TODO: 用 LLM 生成评分参考点
+status: draft    # draft | reviewed | published
+---
+
+## 题目
+
+隔离策略对比
+
+## 参考答案
+
+| 策略           | Sentinel              | Hystrix   | Resilience4j               | Trade-offs                                                                                                            |
+| -------------- | --------------------- | --------- | -------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| **线程池隔离** | -                     | ✅ 默认   | ✅ FixedThreadPoolBulkhead | 优势：超时控制独立、资源隔离彻底、支持异步<br>劣势：OS 级别上下文切换开销（P99 恶化）、线程池大小难确定、增加 GC 压力 |
+| **信号量隔离** | ✅ 轻量级、无线程切换 | ✅ 轻量级 | ✅ SemaphoreBulkhead       | 优势：无额外线程开销、内存占用小<br>劣势：不能做超时控制（依赖业务层）、不支持异步                                    |
+
+> **GC 与调度压力**：线程池隔离会创建大量独立线程。在高并发下，真正的瓶颈在于 CPU 在海量线程间进行 **OS 级别的调度唤醒与挂起**。这种频繁的**上下文切换** 会无谓消耗大量 CPU 的 Us/Sy 时间，并直接导致业务请求的 **P99 尾延迟急剧恶化**。锁争用仅是并发争用的表象，真正的杀手是线程调度开销。Resilience4j 的 `FixedThreadPoolBulkhead` 基于 `ArrayBlockingQueue`，极高并发下也存在锁争用，但相比上下文切换开销通常次要。
+
+## 致敬来源
+
+本题参考自 [JavaGuide](https://github.com/Snailclimb/JavaGuide)，文件路径：`high-availability/fallback-and-circuit-breaker.md`。
+请在正式使用前重新撰写以避免版权问题。

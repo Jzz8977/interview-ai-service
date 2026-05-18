@@ -1,0 +1,29 @@
+---
+id: jg-distributed-为什么要设置对前一个节点的监听-812
+title: 为什么要设置对前一个节点的监听？
+direction: java
+category: distributed
+difficulty: L4
+tags: [distributed, lock]
+source_repo: Snailclimb/JavaGuide
+source_file: distributed-system/distributed-lock-implementations.md
+key_points: []   # TODO: 用 LLM 生成评分参考点
+status: draft    # draft | reviewed | published
+---
+
+## 题目
+
+为什么要设置对前一个节点的监听？
+
+## 参考答案
+
+> Watcher（事件监听器），是 ZooKeeper 中的一个很重要的特性。ZooKeeper 允许用户在指定节点上注册一些 Watcher，并且在一些特定事件触发的时候，ZooKeeper 服务端会将事件通知到感兴趣的客户端上去，该机制是 ZooKeeper 实现分布式协调服务的重要特性。
+
+同一时间段内，可能会有很多客户端同时获取锁，但只有一个可以获取成功。如果获取锁失败，则说明有其他的客户端已经成功获取锁。获取锁失败的客户端并不会不停地循环去尝试加锁，而是在前一个节点注册一个事件监听器。
+
+这个事件监听器的作用是：**当前一个节点对应的客户端释放锁之后（也就是前一个节点被删除之后，监听的是删除事件），通知获取锁失败的客户端（唤醒等待的线程，Java 中的 `wait/notifyAll` ），让它尝试去获取锁，然后就成功获取锁了。**
+
+## 致敬来源
+
+本题参考自 [JavaGuide](https://github.com/Snailclimb/JavaGuide)，文件路径：`distributed-system/distributed-lock-implementations.md`。
+请在正式使用前重新撰写以避免版权问题。

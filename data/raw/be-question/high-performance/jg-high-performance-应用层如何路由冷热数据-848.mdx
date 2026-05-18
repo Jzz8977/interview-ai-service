@@ -1,0 +1,33 @@
+---
+id: jg-high-performance-应用层如何路由冷热数据-848
+title: 应用层如何路由冷热数据？
+direction: java
+category: high-performance
+difficulty: L2
+tags: [high-performance, memory]
+source_repo: Snailclimb/JavaGuide
+source_file: high-performance/data-cold-hot-separation.md
+key_points: []   # TODO: 用 LLM 生成评分参考点
+status: draft    # draft | reviewed | published
+---
+
+## 题目
+
+应用层如何路由冷热数据？
+
+## 参考答案
+
+| 方案         | 实现方式                                 | 优点               | 缺点                         |
+| ------------ | ---------------------------------------- | ------------------ | ---------------------------- |
+| **硬编码**   | 代码中直接判断路由                       | 实现简单           | 维护成本高、规则变更需改代码 |
+| **配置中心** | 路由规则存入配置中心（如 Nacos、Apollo） | 动态调整、无需重启 | 需要额外组件支持             |
+| **Proxy 层** | 引入 ShardingSphere、ProxySQL 等中间件   | 业务无感知         | 架构复杂度高                 |
+
+**推荐做法**：中小规模采用**配置中心**方案，大规模采用**Proxy 层**方案。
+
+> ⚠️ **风险提示**：引入 Proxy 层后，所有跨冷热库的聚合计算（如全局排序、`GROUP BY` 归并分页）都会压在 Proxy 节点的内存与 CPU 上。需严格限制此类操作的最大返回行数，否则极易导致 Proxy 节点 **OOM（内存溢出）**。
+
+## 致敬来源
+
+本题参考自 [JavaGuide](https://github.com/Snailclimb/JavaGuide)，文件路径：`high-performance/data-cold-hot-separation.md`。
+请在正式使用前重新撰写以避免版权问题。

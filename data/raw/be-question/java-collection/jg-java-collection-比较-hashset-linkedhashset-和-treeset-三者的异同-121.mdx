@@ -1,0 +1,27 @@
+---
+id: jg-java-collection-比较-hashset-linkedhashset-和-treeset-三者的异同-121
+title: 比较 HashSet、LinkedHashSet 和 TreeSet 三者的异同
+direction: java
+category: java-collection
+difficulty: L2
+tags: [java-collection, hashmap]
+source_repo: Snailclimb/JavaGuide
+source_file: java/collection/java-collection-questions-01.md
+key_points: []   # TODO: 用 LLM 生成评分参考点
+status: draft    # draft | reviewed | published
+---
+
+## 题目
+
+比较 HashSet、LinkedHashSet 和 TreeSet 三者的异同
+
+## 参考答案
+
+- `HashSet`、`LinkedHashSet` 和 `TreeSet` 都是 `Set` 接口的实现类，都能保证元素唯一，并且都不是线程安全的。
+- `HashSet`、`LinkedHashSet` 和 `TreeSet` 的主要区别在于底层数据结构不同。`HashSet` 的底层数据结构是哈希表（基于 `HashMap` 实现）。`LinkedHashSet` 的底层数据结构是链表和哈希表，元素的插入和取出顺序满足 FIFO。`TreeSet` 底层数据结构是红黑树，元素是有序的，排序的方式有自然排序和定制排序。
+- 底层数据结构不同又导致这三者的应用场景不同。`HashSet` 用于不需要保证元素插入和取出顺序的场景，`LinkedHashSet` 用于保证元素的插入和取出顺序满足 FIFO 的场景，`TreeSet` 用于支持对元素自定义排序规则的场景。
+
+## 致敬来源
+
+本题参考自 [JavaGuide](https://github.com/Snailclimb/JavaGuide)，文件路径：`java/collection/java-collection-questions-01.md`。
+请在正式使用前重新撰写以避免版权问题。
