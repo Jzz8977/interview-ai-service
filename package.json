@@ -1,0 +1,35 @@
+{
+  "name": "interview-ai-service",
+  "version": "0.1.0",
+  "description": "题库 AI 服务 - 按分类抽题 + LLM 流式评判（独立服务，供主后端调用）",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "start": "node --import tsx src/server.ts",
+    "build": "tsc -p tsconfig.json",
+    "preprocess": "tsx scripts/01-preprocess.ts",
+    "init-db": "tsx scripts/02-init-db.ts",
+    "build-vectors": "tsx scripts/03-build-vectors.ts",
+    "test-embedding": "tsx scripts/test-embedding.ts",
+    "test-retrieval": "tsx scripts/test-retrieval.ts"
+  },
+  "dependencies": {
+    "@lancedb/lancedb": "^0.21.1",
+    "better-sqlite3": "^11.10.0",
+    "dotenv": "^16.4.7",
+    "fastify": "^5.2.1",
+    "gray-matter": "^4.0.3",
+    "jsonwebtoken": "^9.0.2",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.12",
+    "@types/jsonwebtoken": "^9.0.7",
+    "@types/node": "^22.13.1",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3"
+  }
+}
