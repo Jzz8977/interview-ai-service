@@ -1,0 +1,27 @@
+---
+id: jg-distributed-什么是分布式-818
+title: "什么是分布式?"
+direction: java
+category: distributed
+difficulty: L2
+tags: [distributed, transaction]
+source_repo: Snailclimb/JavaGuide
+source_file: distributed-system/rpc/dubbo.md
+key_points: []   # TODO: 用 LLM 生成评分参考点
+status: draft    # draft | reviewed | published
+---
+
+## 题目
+
+什么是分布式?
+
+## 参考答案
+
+分布式或者说 SOA 分布式重要的就是面向服务，说简单的分布式就是我们把整个系统拆分成不同的服务然后将这些服务放在不同的服务器上减轻单体服务的压力提高并发量和性能。比如电商系统可以简单地拆分成订单系统、商品系统、登录系统等等，拆分之后的每个服务可以部署在不同的机器上，如果某一个服务的访问量比较大的话也可以将这个服务同时部署在多台机器上。
+
+![分布式事务示意图](https://oss.javaguide.cn/java-guide-blog/%E5%88%86%E5%B8%83%E5%BC%8F%E4%BA%8B%E5%8A%A1%E7%A4%BA%E6%84%8F%E5%9B%BE.png)
+
+## 致敬来源
+
+本题参考自 [JavaGuide](https://github.com/Snailclimb/JavaGuide)，文件路径：`distributed-system/rpc/dubbo.md`。
+请在正式使用前重新撰写以避免版权问题。

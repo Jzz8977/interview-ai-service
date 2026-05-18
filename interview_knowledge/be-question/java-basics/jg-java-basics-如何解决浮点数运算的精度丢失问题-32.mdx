@@ -1,0 +1,43 @@
+---
+id: jg-java-basics-如何解决浮点数运算的精度丢失问题-32
+title: 如何解决浮点数运算的精度丢失问题？
+direction: java
+category: java-basics
+difficulty: L3
+tags: [java-basics]
+source_repo: Snailclimb/JavaGuide
+source_file: java/basis/java-basic-questions-01.md
+key_points: []   # TODO: 用 LLM 生成评分参考点
+status: draft    # draft | reviewed | published
+---
+
+## 题目
+
+如何解决浮点数运算的精度丢失问题？
+
+## 参考答案
+
+`BigDecimal` 可以实现对浮点数的运算，不会造成精度丢失。通常情况下，大部分需要浮点数精确运算结果的业务场景（比如涉及到钱的场景）都是通过 `BigDecimal` 来做的。
+
+```java
+BigDecimal a = new BigDecimal("1.0");
+BigDecimal b = new BigDecimal("1.00");
+BigDecimal c = new BigDecimal("0.8");
+
+BigDecimal x = a.subtract(c);
+BigDecimal y = b.subtract(c);
+
+System.out.println(x); /* 0.2 */
+System.out.println(y); /* 0.20 */
+// 比较内容，不是比较值
+System.out.println(Objects.equals(x, y)); /* false */
+// 比较值相等用相等compareTo，相等返回0
+System.out.println(0 == x.compareTo(y)); /* true */
+```
+
+关于 `BigDecimal` 的详细介绍，可以看看我写的这篇文章：[BigDecimal 详解](https://javaguide.cn/java/basis/bigdecimal.html)。
+
+## 致敬来源
+
+本题参考自 [JavaGuide](https://github.com/Snailclimb/JavaGuide)，文件路径：`java/basis/java-basic-questions-01.md`。
+请在正式使用前重新撰写以避免版权问题。

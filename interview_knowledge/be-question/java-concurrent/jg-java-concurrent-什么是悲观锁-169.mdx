@@ -1,0 +1,45 @@
+---
+id: jg-java-concurrent-什么是悲观锁-169
+title: 什么是悲观锁？
+direction: java
+category: java-concurrent
+difficulty: L2
+tags: [java-concurrent, lock, synchronized]
+source_repo: Snailclimb/JavaGuide
+source_file: java/concurrent/java-concurrent-questions-02.md
+key_points: []   # TODO: 用 LLM 生成评分参考点
+status: draft    # draft | reviewed | published
+---
+
+## 题目
+
+什么是悲观锁？
+
+## 参考答案
+
+悲观锁总是假设最坏的情况，认为共享资源每次被访问的时候就会出现问题(比如共享数据被修改)，所以每次在获取资源操作的时候都会上锁，这样其他线程想拿到这个资源就会阻塞直到锁被上一个持有者释放。也就是说，**共享资源每次只给一个线程使用，其它线程阻塞，用完后再把资源转让给其它线程**。
+
+像 Java 中`synchronized`和`ReentrantLock`等独占锁就是悲观锁思想的实现。
+
+```java
+public void performSynchronisedTask() {
+    synchronized (this) {
+        // 需要同步的操作
+    }
+}
+
+private Lock lock = new ReentrantLock();
+lock.lock();
+try {
+   // 需要同步的操作
+} finally {
+    lock.unlock();
+}
+```
+
+高并发的场景下，激烈的锁竞争会造成线程阻塞，大量阻塞线程会导致系统的上下文切换，增加系统的性能开销。并且，悲观锁还可能会存在死锁问题，影响代码的正常运行。
+
+## 致敬来源
+
+本题参考自 [JavaGuide](https://github.com/Snailclimb/JavaGuide)，文件路径：`java/concurrent/java-concurrent-questions-02.md`。
+请在正式使用前重新撰写以避免版权问题。

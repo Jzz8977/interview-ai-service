@@ -1,0 +1,40 @@
+---
+id: jg-os-硬链接和软链接有什么区别-732
+title: 硬链接和软链接有什么区别？
+direction: common
+category: os
+difficulty: L2
+tags: [os, index]
+source_repo: Snailclimb/JavaGuide
+source_file: cs-basics/operating-system/operating-system-basic-questions-02.md
+key_points: []   # TODO: 用 LLM 生成评分参考点
+status: draft    # draft | reviewed | published
+---
+
+## 题目
+
+硬链接和软链接有什么区别？
+
+## 参考答案
+
+在 Linux/类 Unix 系统上，文件链接（File Link）是一种特殊的文件类型，可以在文件系统中指向另一个文件。常见的文件链接类型有两种：
+
+**1、硬链接（Hard Link）**
+
+- 在 Linux/类 Unix 文件系统中，每个文件和目录都有一个唯一的索引节点（inode）号，用来标识该文件或目录。硬链接通过 inode 节点号建立连接，硬链接和源文件的 inode 节点号相同，两者对文件系统来说是完全平等的（可以看作是互为硬链接，源头是同一份文件），删除其中任何一个对另外一个没有影响，可以通过给文件设置硬链接文件来防止重要文件被误删。
+- 只有删除了源文件和所有对应的硬链接文件，该文件才会被真正删除。
+- 硬链接具有一些限制，不能对目录以及不存在的文件创建硬链接，并且，硬链接也不能跨越文件系统。
+- `ln` 命令用于创建硬链接。
+
+**2、软链接（Symbolic Link 或 Symlink）**
+
+- 软链接和源文件的 inode 节点号不同，而是指向一个文件路径。
+- 源文件删除后，软链接依然存在，但是指向的是一个无效的文件路径。
+- 软链接类似于 Windows 系统中的快捷方式。
+- 不同于硬链接，可以对目录或者不存在的文件创建软链接，并且，软链接可以跨越文件系统。
+- `ln -s` 命令用于创建软链接。
+
+## 致敬来源
+
+本题参考自 [JavaGuide](https://github.com/Snailclimb/JavaGuide)，文件路径：`cs-basics/operating-system/operating-system-basic-questions-02.md`。
+请在正式使用前重新撰写以避免版权问题。

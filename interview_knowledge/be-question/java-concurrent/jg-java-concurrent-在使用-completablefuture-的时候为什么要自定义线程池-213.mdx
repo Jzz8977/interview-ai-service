@@ -1,0 +1,43 @@
+---
+id: jg-java-concurrent-在使用-completablefuture-的时候为什么要自定义线程池-213
+title: 在使用 CompletableFuture 的时候为什么要自定义线程池？
+direction: java
+category: java-concurrent
+difficulty: L4
+tags: [java-concurrent, thread-pool]
+source_repo: Snailclimb/JavaGuide
+source_file: java/concurrent/java-concurrent-questions-03.md
+key_points: []   # TODO: 用 LLM 生成评分参考点
+status: draft    # draft | reviewed | published
+---
+
+## 题目
+
+在使用 CompletableFuture 的时候为什么要自定义线程池？
+
+## 参考答案
+
+`CompletableFuture` 默认使用全局共享的 `ForkJoinPool.commonPool()` 作为执行器，所有未指定执行器的异步任务都会使用该线程池。这意味着应用程序、多个库或框架（如 Spring、第三方库）若都依赖 `CompletableFuture`，默认情况下它们都会共享同一个线程池。
+
+虽然 `ForkJoinPool` 效率很高，但当同时提交大量任务时，可能会导致资源竞争和线程饥饿，进而影响系统性能。
+
+为避免这些问题，建议为 `CompletableFuture` 提供自定义线程池，带来以下优势：
+
+- 隔离性：为不同任务分配独立的线程池，避免全局线程池资源争夺。
+- 资源控制：根据任务特性调整线程池大小和队列类型，优化性能表现。
+- 异常处理：通过自定义 `ThreadFactory` 更好地处理线程中的异常情况。
+
+```java
+private ThreadPoolExecutor executor = new ThreadPoolExecutor(10, 10,
+        0L, TimeUnit.MILLISECONDS,
+        new LinkedBlockingQueue<Runnable>());
+
+CompletableFuture.runAsync(() -> {
+     //...
+}, executor);
+```
+
+## 致敬来源
+
+本题参考自 [JavaGuide](https://github.com/Snailclimb/JavaGuide)，文件路径：`java/concurrent/java-concurrent-questions-03.md`。
+请在正式使用前重新撰写以避免版权问题。

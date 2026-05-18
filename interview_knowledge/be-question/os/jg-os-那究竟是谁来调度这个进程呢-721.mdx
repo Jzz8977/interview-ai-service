@@ -1,0 +1,31 @@
+---
+id: jg-os-那究竟是谁来调度这个进程呢-721
+title: 那究竟是谁来调度这个进程呢？
+direction: common
+category: os
+difficulty: L2
+tags: [os]
+source_repo: Snailclimb/JavaGuide
+source_file: cs-basics/operating-system/operating-system-basic-questions-01.md
+key_points: []   # TODO: 用 LLM 生成评分参考点
+status: draft    # draft | reviewed | published
+---
+
+## 题目
+
+那究竟是谁来调度这个进程呢？
+
+## 参考答案
+
+负责进程调度的核心是操作系统内核中的两个紧密协作的组件：**调度程序（Scheduler）** 和 **分派程序（Dispatcher）**。我们可以把它们理解成一个团队：
+
+- **调度程序（Scheduler）**：可以看作是决策者。当需要进行调度时，调度程序会被激活，它会根据预设的调度算法（比如我们前面聊到的多级反馈队列），从就绪队列中挑选出下一个应该占用 CPU 的进程。
+- **分派程序（Dispatcher）**：可以看作是执行者。它负责完成具体的“交接”工作，也就是**上下文切换**。这个过程非常底层，主要包括：
+  - 保存当前进程的上下文（CPU 寄存器状态、程序计数器等）到其进程控制块（PCB）中。
+  - 加载下一个被选中进程的上下文，从其 PCB 中读取状态，恢复到 CPU 寄存器。
+  - 将 CPU 的控制权正式移交给新进程，让它开始运行。
+
+## 致敬来源
+
+本题参考自 [JavaGuide](https://github.com/Snailclimb/JavaGuide)，文件路径：`cs-basics/operating-system/operating-system-basic-questions-01.md`。
+请在正式使用前重新撰写以避免版权问题。

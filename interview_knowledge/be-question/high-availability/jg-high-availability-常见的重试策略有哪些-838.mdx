@@ -1,0 +1,75 @@
+---
+id: jg-high-availability-常见的重试策略有哪些-838
+title: 常见的重试策略有哪些？
+direction: java
+category: high-availability
+difficulty: L2
+tags: [high-availability]
+source_repo: Snailclimb/JavaGuide
+source_file: high-availability/timeout-and-retry.md
+key_points: []   # TODO: 用 LLM 生成评分参考点
+status: draft    # draft | reviewed | published
+---
+
+## 题目
+
+常见的重试策略有哪些？
+
+## 参考答案
+
+```mermaid
+flowchart TB
+    A["请求失败"] --> B{"是否可重试？"}
+    B -->|"否"| C["返回错误"]
+    B -->|"是"| D{"重试次数<br/>是否超限？"}
+    D -->|"是"| C
+    D -->|"否"| E{"选择退避策略"}
+
+    E --> F["固定间隔"]
+    E --> G["线性退避"]
+    E --> H["指数退避"]
+    E --> I["指数退避+抖动"]
+
+    F --> J["等待固定时间"]
+    G --> K["等待 n × interval"]
+    H --> L["等待 2^n × interval"]
+    I --> M["等待 2^n × interval + random"]
+
+    J --> N["重试请求"]
+    K --> N
+    L --> N
+    M --> N
+
+    N --> O{"请求成功？"}
+    O -->|"是"| P["返回结果"]
+    O -->|"否"| D
+
+    classDef core fill:#4CA497,color:#fff,rx:10,ry:10
+    classDef decision fill:#00838F,color:#fff,rx:10,ry:10
+    classDef alert fill:#C44545,color:#fff,rx:10,ry:10
+    classDef highlight fill:#E99151,color:#fff,rx:10,ry:10
+
+    class A,N core
+    class B,D,E,O decision
+    class C alert
+    class P highlight
+    class F,G,H,I,J,K,L,M core
+
+    linkStyle default stroke-width:1.5px,opacity:0.8
+```
+
+常见的重试策略对比如下：
+
+| 策略              | 说明                              | 优点                   | 缺点             | 适用场景                       |
+| ----------------- | --------------------------------- | ---------------------- | ---------------- | ------------------------------ |
+| **固定间隔重试**  | 每次重试间隔相同（如每隔 1s）     | 实现简单               | 可能造成重试风暴 | 目标系统恢复时间稳定可预测     |
+| **线性退避重试**  | 间隔线性增长（如 1s、2s、3s）     | 比固定间隔更温和       | 增长速度较慢     | 一般场景                       |
+| **指数退避重试**  | 间隔指数增长（如 1s、2s、4s、8s） | 能有效避免重试风暴     | 等待时间可能过长 | 目标系统恢复时间较长或不可预测 |
+| **指数退避+抖动** | 指数退避基础上加随机抖动          | 避免多个客户端同时重试 | 实现稍复杂       | 分布式系统推荐                 |
+
+**大部分情况下，我们更建议使用指数退避+抖动策略**，可以有效避免重试风暴。
+
+## 致敬来源
+
+本题参考自 [JavaGuide](https://github.com/Snailclimb/JavaGuide)，文件路径：`high-availability/timeout-and-retry.md`。
+请在正式使用前重新撰写以避免版权问题。

@@ -1,0 +1,83 @@
+---
+id: jg-database-basics-对过长的昵称截取处理-643
+title: 对过长的昵称截取处理
+direction: java
+category: database-basics
+difficulty: L2
+tags: [database-basics]
+source_repo: Snailclimb/JavaGuide
+source_file: database/sql/sql-questions-05.md
+key_points: []   # TODO: 用 LLM 生成评分参考点
+status: draft    # draft | reviewed | published
+---
+
+## 题目
+
+对过长的昵称截取处理
+
+## 参考答案
+
+**描述**：现有用户信息表 `user_info`（`uid` 用户 ID，`nick_name` 昵称, `achievement` 成就值, `level` 等级, `job` 职业方向, `register_time` 注册时间）：
+
+| id  | uid  | nick_name              | achievement | level | job  | register_time       |
+| --- | ---- | ---------------------- | ----------- | ----- | ---- | ------------------- |
+| 1   | 1001 | 牛客 1                 | 19          | 0     | 算法 | 2020-01-01 10:00:00 |
+| 2   | 1002 | 牛客 2 号              | 1200        | 3     | 算法 | 2020-01-01 10:00:00 |
+| 3   | 1003 | 牛客 3 号 ♂           | 22          | 0     | 算法 | 2020-01-01 10:00:00 |
+| 4   | 1004 | 牛客 4 号              | 25          | 0     | 算法 | 2020-01-01 11:00:00 |
+| 5   | 1005 | 牛客 5678901234 号     | 4000        | 7     | 算法 | 2020-01-11 10:00:00 |
+| 6   | 1006 | 牛客 67890123456789 号 | 25          | 0     | 算法 | 2020-01-02 11:00:00 |
+
+有的用户的昵称特别长，在一些展示场景会导致样式混乱，因此需要将特别长的昵称转换一下再输出，请输出字符数大于 10 的用户信息，对于字符数大于 13 的用户输出前 10 个字符然后加上三个点号：『...』。
+
+由示例数据结果输出如下：
+
+| uid  | nick_name          |
+| ---- | ------------------ |
+| 1005 | 牛客 5678901234 号 |
+| 1006 | 牛客 67890123...   |
+
+解释：字符数大于 10 的用户有 1005 和 1006，长度分别为 13、17；因此需要对 1006 的昵称截断输出。
+
+**思路**：
+
+这题涉及到字符的计算，要计算字符串的字符数（即字符串的长度），可以使用 `LENGTH` 函数或 `CHAR_LENGTH` 函数。这两个函数的区别在于对待多字节字符的方式。
+
+1. `LENGTH` 函数：它返回给定字符串的字节数。对于包含多字节字符的字符串，每个字符都会被当作一个字节来计算。
+
+示例：
+
+```sql
+SELECT LENGTH('你好'); -- 输出结果：6，因为 '你好' 中的每个汉字每个占3个字节
+```
+
+1. `CHAR_LENGTH` 函数：它返回给定字符串的字符数。对于包含多字节字符的字符串，每个字符会被当作一个字符来计算。
+
+示例：
+
+```sql
+SELECT CHAR_LENGTH('你好'); -- 输出结果：2，因为 '你好' 中有两个字符，即两个汉字
+```
+
+**答案**：
+
+```sql
+SELECT
+	uid,
+CASE
+
+		WHEN CHAR_LENGTH( nick_name ) > 13 THEN
+		CONCAT( SUBSTR( nick_name, 1, 10 ), '...' ) ELSE nick_name
+	END AS nick_name
+FROM
+	user_info
+WHERE
+	CHAR_LENGTH( nick_name ) > 10
+GROUP BY
+	uid;
+```
+
+## 致敬来源
+
+本题参考自 [JavaGuide](https://github.com/Snailclimb/JavaGuide)，文件路径：`database/sql/sql-questions-05.md`。
+请在正式使用前重新撰写以避免版权问题。

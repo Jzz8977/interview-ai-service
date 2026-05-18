@@ -1,0 +1,61 @@
+---
+id: jg-java-basics-以下代码是否能编译-为什么-12
+title: 以下代码是否能编译，为什么？
+direction: java
+category: java-basics
+difficulty: L4
+tags: [java-basics]
+source_repo: Snailclimb/JavaGuide
+source_file: java/basis/generics-and-wildcards.md
+key_points: []   # TODO: 用 LLM 生成评分参考点
+status: draft    # draft | reviewed | published
+---
+
+## 题目
+
+以下代码是否能编译，为什么？
+
+## 参考答案
+
+```java
+class Shape { /* ... */ }
+class Circle extends Shape { /* ... */ }
+class Rectangle extends Shape { /* ... */ }
+
+class Node<T> { /* ... */ }
+
+Node<Circle> nc = new Node<>();
+Node<Shape>  ns = nc;
+```
+
+不能，因为`Node<Circle>` 不是 `Node<Shape>` 的子类
+
+```java
+class Shape { /* ... */ }
+class Circle extends Shape { /* ... */ }
+class Rectangle extends Shape { /* ... */ }
+
+class Node<T> { /* ... */ }
+class ChildNode<T> extends Node<T>{
+
+}
+ChildNode<Circle> nc = new ChildNode<>();
+Node<Circle>  ns = nc;
+```
+
+可以编译，`ChildNode<Circle>` 是 `Node<Circle>` 的子类
+
+```java
+public static void print(List<? extends Number> list) {
+    for (Number n : list)
+        System.out.print(n + " ");
+    System.out.println();
+}
+```
+
+可以编译，`List<? extends Number>` 可以往外取元素，但是无法调用 `add()` 添加元素。
+
+## 致敬来源
+
+本题参考自 [JavaGuide](https://github.com/Snailclimb/JavaGuide)，文件路径：`java/basis/generics-and-wildcards.md`。
+请在正式使用前重新撰写以避免版权问题。

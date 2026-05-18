@@ -1,0 +1,46 @@
+---
+id: jg-database-basics-检索并列出已订购产品的清单-557
+title: 检索并列出已订购产品的清单
+direction: java
+category: database-basics
+difficulty: L2
+tags: [database-basics]
+source_repo: Snailclimb/JavaGuide
+source_file: database/sql/sql-questions-01.md
+key_points: []   # TODO: 用 LLM 生成评分参考点
+status: draft    # draft | reviewed | published
+---
+
+## 题目
+
+检索并列出已订购产品的清单
+
+## 参考答案
+
+表 `OrderItems` 含有非空的列 `prod_id` 代表商品 id，包含了所有已订购的商品（有些已被订购多次）。
+
+| prod_id |
+| ------- |
+| a1      |
+| a2      |
+| a3      |
+| a4      |
+| a5      |
+| a6      |
+| a7      |
+
+编写 SQL 语句，检索并列出所有已订购商品（`prod_id`）的去重后的清单。
+
+答案：
+
+```sql
+SELECT DISTINCT prod_id
+FROM OrderItems
+```
+
+知识点：`DISTINCT` 用于返回列中的唯一不同值。
+
+## 致敬来源
+
+本题参考自 [JavaGuide](https://github.com/Snailclimb/JavaGuide)，文件路径：`database/sql/sql-questions-01.md`。
+请在正式使用前重新撰写以避免版权问题。

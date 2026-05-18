@@ -1,0 +1,25 @@
+---
+id: jg-java-collection-linkedhashmap-如何实现-lru-缓存-145
+title: LinkedHashMap 如何实现 LRU 缓存？
+direction: java
+category: java-collection
+difficulty: L2
+tags: [java-collection, hashmap, cache]
+source_repo: Snailclimb/JavaGuide
+source_file: java/collection/linkedhashmap-source-code.md
+key_points: []   # TODO: 用 LLM 生成评分参考点
+status: draft    # draft | reviewed | published
+---
+
+## 题目
+
+LinkedHashMap 如何实现 LRU 缓存？
+
+## 参考答案
+
+将 `accessOrder` 设置为 true 并重写 `removeEldestEntry` 方法当链表大小超过容量时返回 true，使得每次访问一个元素时，该元素会被移动到链表的末尾。一旦插入操作让 `removeEldestEntry` 返回 true 时，视为缓存已满，`LinkedHashMap` 就会将链表首元素移除，由此我们就能实现一个 LRU 缓存。
+
+## 致敬来源
+
+本题参考自 [JavaGuide](https://github.com/Snailclimb/JavaGuide)，文件路径：`java/collection/linkedhashmap-source-code.md`。
+请在正式使用前重新撰写以避免版权问题。

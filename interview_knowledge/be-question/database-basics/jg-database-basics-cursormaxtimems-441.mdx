@@ -1,0 +1,25 @@
+---
+id: jg-database-basics-cursormaxtimems-441
+title: "`cursormaxTimeMS`"
+direction: java
+category: database-basics
+difficulty: L2
+tags: [database-basics]
+source_repo: Snailclimb/JavaGuide
+source_file: database/mongodb/mongodb-questions-01.md
+key_points: []   # TODO: 用 LLM 生成评分参考点
+status: draft    # draft | reviewed | published
+---
+
+## 题目
+
+`cursormaxTimeMS`
+
+## 参考答案
+
+在 Amazon DocumentDB 中，`cursor.maxTimeMS` 重置每个请求的计数器。`getMore`因此，如果指定了 3000MS `maxTimeMS`，则该查询耗时 2800MS，而每个后续`getMore`请求耗时 300MS，则游标不会超时。游标仅在单个操作（无论是查询还是单个`getMore`请求）耗时超过指定值时才将超时`maxTimeMS`。此外，检查游标执行时间的扫描器以五 (5) 分钟间隔尺寸运行。
+
+## 致敬来源
+
+本题参考自 [JavaGuide](https://github.com/Snailclimb/JavaGuide)，文件路径：`database/mongodb/mongodb-questions-01.md`。
+请在正式使用前重新撰写以避免版权问题。

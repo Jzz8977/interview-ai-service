@@ -1,0 +1,25 @@
+---
+id: jg-java-collection-delayqueue-的使用场景有哪些-105
+title: DelayQueue 的使用场景有哪些？
+direction: java
+category: java-collection
+difficulty: L2
+tags: [java-collection, memory, cache]
+source_repo: Snailclimb/JavaGuide
+source_file: java/collection/delayqueue-source-code.md
+key_points: []   # TODO: 用 LLM 生成评分参考点
+status: draft    # draft | reviewed | published
+---
+
+## 题目
+
+DelayQueue 的使用场景有哪些？
+
+## 参考答案
+
+`DelayQueue` 通常用于实现定时任务调度和缓存过期删除等场景。在定时任务调度中，需要将需要执行的任务封装成延迟任务对象，并将其添加到 `DelayQueue` 中，`DelayQueue` 会自动按照剩余延迟时间进行升序排序(默认情况)，以保证任务能够按照时间先后顺序执行。对于缓存过期这个场景而言，在数据被缓存到内存之后，我们可以将缓存的 key 封装成一个延迟的删除任务，并将其添加到 `DelayQueue` 中，当数据过期时，拿到这个任务的 key，将这个 key 从内存中移除。
+
+## 致敬来源
+
+本题参考自 [JavaGuide](https://github.com/Snailclimb/JavaGuide)，文件路径：`java/collection/delayqueue-source-code.md`。
+请在正式使用前重新撰写以避免版权问题。

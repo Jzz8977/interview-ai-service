@@ -1,0 +1,33 @@
+---
+id: jg-system-design-ioc-和-di-有区别吗-755
+title: IoC 和 DI 有区别吗？
+direction: java
+category: system-design
+difficulty: L2
+tags: [system-design]
+source_repo: Snailclimb/JavaGuide
+source_file: system-design/framework/spring/ioc-and-aop.md
+key_points: []   # TODO: 用 LLM 生成评分参考点
+status: draft    # draft | reviewed | published
+---
+
+## 题目
+
+IoC 和 DI 有区别吗？
+
+## 参考答案
+
+IoC（Inverse of Control:控制反转）是一种设计思想或者说是某种模式。这个设计思想就是 **将原本在程序中手动创建对象的控制权交给第三方比如 IoC 容器。** 对于我们常用的 Spring 框架来说， IoC 容器实际上就是个 Map（key，value）,Map 中存放的是各种对象。不过，IoC 在其他语言中也有应用，并非 Spring 特有。
+
+IoC 最常见以及最合理的实现方式叫做依赖注入（Dependency Injection，简称 DI）。
+
+老马（Martin Fowler）在一篇文章中提到将 IoC 改名为 DI，原文如下，原文地址：<https://martinfowler.com/articles/injection.html> 。
+
+![](https://oss.javaguide.cn/github/javaguide/system-design/framework/spring/martin-fowler-injection.png)
+
+老马的大概意思是 IoC 太普遍并且不表意，很多人会因此而迷惑，所以，使用 DI 来精确指名这个模式比较好。
+
+## 致敬来源
+
+本题参考自 [JavaGuide](https://github.com/Snailclimb/JavaGuide)，文件路径：`system-design/framework/spring/ioc-and-aop.md`。
+请在正式使用前重新撰写以避免版权问题。

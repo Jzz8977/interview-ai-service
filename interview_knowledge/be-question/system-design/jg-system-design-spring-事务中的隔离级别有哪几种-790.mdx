@@ -1,0 +1,55 @@
+---
+id: jg-system-design-spring-事务中的隔离级别有哪几种-790
+title: "Spring 事务中的隔离级别有哪几种?"
+direction: java
+category: system-design
+difficulty: L2
+tags: [system-design, transaction]
+source_repo: Snailclimb/JavaGuide
+source_file: system-design/framework/spring/spring-knowledge-and-questions-summary.md
+key_points: []   # TODO: 用 LLM 生成评分参考点
+status: draft    # draft | reviewed | published
+---
+
+## 题目
+
+Spring 事务中的隔离级别有哪几种?
+
+## 参考答案
+
+和事务传播行为这块一样，为了方便使用，Spring 也相应地定义了一个枚举类：`Isolation`
+
+```java
+public enum Isolation {
+
+    DEFAULT(TransactionDefinition.ISOLATION_DEFAULT),
+    READ_UNCOMMITTED(TransactionDefinition.ISOLATION_READ_UNCOMMITTED),
+    READ_COMMITTED(TransactionDefinition.ISOLATION_READ_COMMITTED),
+    REPEATABLE_READ(TransactionDefinition.ISOLATION_REPEATABLE_READ),
+    SERIALIZABLE(TransactionDefinition.ISOLATION_SERIALIZABLE);
+
+    private final int value;
+
+    Isolation(int value) {
+        this.value = value;
+    }
+
+    public int value() {
+        return this.value;
+    }
+
+}
+```
+
+下面我依次对每一种事务隔离级别进行介绍：
+
+- **`TransactionDefinition.ISOLATION_DEFAULT`** :使用后端数据库默认的隔离级别，MySQL 默认采用的 `REPEATABLE_READ` 隔离级别 Oracle 默认采用的 `READ_COMMITTED` 隔离级别.
+- **`TransactionDefinition.ISOLATION_READ_UNCOMMITTED`** :最低的隔离级别，使用这个隔离级别很少，因为它允许读取尚未提交的数据变更，**可能会导致脏读、幻读或不可重复读**
+- **`TransactionDefinition.ISOLATION_READ_COMMITTED`** : 允许读取并发事务已经提交的数据，**可以阻止脏读，但是幻读或不可重复读仍有可能发生**
+- **`TransactionDefinition.ISOLATION_REPEATABLE_READ`** : 对同一字段的多次读取结果都是一致的，除非数据是被本身事务自己所修改，**可以阻止脏读和不可重复读，但幻读仍有可能发生。**
+- **`TransactionDefinition.ISOLATION_SERIALIZABLE`** : 最高的隔离级别，完全服从 ACID 的隔离级别。所有的事务依次逐个执行，这样事务之间就完全不可能产生干扰，也就是说，**该级别可以防止脏读、不可重复读以及幻读**。但是这将严重影响程序的性能。通常情况下也不会用到该级别。
+
+## 致敬来源
+
+本题参考自 [JavaGuide](https://github.com/Snailclimb/JavaGuide)，文件路径：`system-design/framework/spring/spring-knowledge-and-questions-summary.md`。
+请在正式使用前重新撰写以避免版权问题。

@@ -1,0 +1,55 @@
+---
+id: jg-sql-列出供应商及其可供产品的数量-384
+title: 列出供应商及其可供产品的数量
+direction: java
+category: sql
+difficulty: L2
+tags: [sql]
+source_repo: Snailclimb/JavaGuide
+source_file: database/sql/sql-questions-01.md
+key_points: []   # TODO: 用 LLM 生成评分参考点
+status: draft    # draft | reviewed | published
+---
+
+## 题目
+
+列出供应商及其可供产品的数量
+
+## 参考答案
+
+有 `Vendors` 表含有 `vend_id` （供应商 id）
+
+| vend_id |
+| ------- |
+| a0002   |
+| a0013   |
+| a0003   |
+| a0010   |
+
+有 `Products` 表含有 `vend_id`（供应商 id）和 prod_id（供应产品 id）
+
+| vend_id | prod_id              |
+| ------- | -------------------- |
+| a0001   | egg                  |
+| a0002   | prod_id_iphone       |
+| a00113  | prod_id_tea          |
+| a0003   | prod_id_vivo phone   |
+| a0010   | prod_id_huawei phone |
+
+【问题】列出供应商（`Vendors` 表中的 `vend_id`）及其可供产品的数量，包括没有产品的供应商。你需要使用 OUTER JOIN 和 COUNT()聚合函数来计算 `Products` 表中每种产品的数量，最后根据 vend_id 升序排序。
+
+注意：`vend_id` 列会显示在多个表中，因此在每次引用它时都需要完全限定它。
+
+```sql
+SELECT v.vend_id, COUNT(prod_id) AS prod_id
+FROM Vendors v
+LEFT JOIN Products p
+USING(vend_id)
+GROUP BY v.vend_id
+ORDER BY v.vend_id
+```
+
+## 致敬来源
+
+本题参考自 [JavaGuide](https://github.com/Snailclimb/JavaGuide)，文件路径：`database/sql/sql-questions-01.md`。
+请在正式使用前重新撰写以避免版权问题。

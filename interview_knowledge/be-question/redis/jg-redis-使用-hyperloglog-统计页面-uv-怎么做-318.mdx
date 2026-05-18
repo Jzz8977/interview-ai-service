@@ -1,0 +1,40 @@
+---
+id: jg-redis-使用-hyperloglog-统计页面-uv-怎么做-318
+title: 使用 HyperLogLog 统计页面 UV 怎么做？
+direction: java
+category: redis
+difficulty: L2
+tags: [redis]
+source_repo: Snailclimb/JavaGuide
+source_file: database/redis/redis-questions-01.md
+key_points: []   # TODO: 用 LLM 生成评分参考点
+status: draft    # draft | reviewed | published
+---
+
+## 题目
+
+使用 HyperLogLog 统计页面 UV 怎么做？
+
+## 参考答案
+
+使用 HyperLogLog 统计页面 UV 主要需要用到下面这两个命令：
+
+- `PFADD key element1 element2 ...`：添加一个或多个元素到 HyperLogLog 中。
+- `PFCOUNT key1 key2`：获取一个或者多个 HyperLogLog 的唯一计数。
+
+1、将访问指定页面的每个用户 ID 添加到 `HyperLogLog` 中。
+
+```bash
+PFADD PAGE_1:UV USER1 USER2 ...... USERn
+```
+
+2、统计指定页面的 UV。
+
+```bash
+PFCOUNT PAGE_1:UV
+```
+
+## 致敬来源
+
+本题参考自 [JavaGuide](https://github.com/Snailclimb/JavaGuide)，文件路径：`database/redis/redis-questions-01.md`。
+请在正式使用前重新撰写以避免版权问题。

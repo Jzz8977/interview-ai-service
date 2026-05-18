@@ -1,0 +1,36 @@
+---
+id: jg-distributed-网关对比一览-801
+title: 网关对比一览
+direction: java
+category: distributed
+difficulty: L2
+tags: [distributed]
+source_repo: Snailclimb/JavaGuide
+source_file: distributed-system/api-gateway.md
+key_points: []   # TODO: 用 LLM 生成评分参考点
+status: draft    # draft | reviewed | published
+---
+
+## 题目
+
+网关对比一览
+
+## 参考答案
+
+| 特性           | Zuul 1.x | Zuul 2.x       | Spring Cloud Gateway      | Kong                          | APISIX           | Shenyu          |
+| -------------- | -------- | -------------- | ------------------------- | ----------------------------- | ---------------- | --------------- |
+| **IO 模型**    | 同步阻塞 | 异步非阻塞     | 异步非阻塞                | 异步非阻塞                    | 异步非阻塞       | 异步非阻塞      |
+| **底层技术**   | Servlet  | Netty          | WebFlux + Netty           | OpenResty (Nginx + Lua)       | OpenResty + etcd | WebFlux + Netty |
+| **性能**       | 低       | 高             | 高                        | 很高                          | 很高             | 高              |
+| **动态配置**   | 需重启   | 支持           | 支持                      | 支持                          | 支持（热更新）   | 支持            |
+| **配置存储**   | 内存     | 内存           | 内存                      | 数据库 / YAML / K8s CRD       | etcd（分布式）   | 内存/数据库     |
+| **限流熔断**   | 需集成   | 需集成         | 内置（集成 Resilience4j） | 插件                          | 插件             | 插件            |
+| **生态系统**   | Netflix  | Netflix        | Spring Cloud              | CNCF / Kong                   | Apache           | Apache          |
+| **运维复杂度** | 低       | 中             | 低                        | 中（DB-less） / 高（DB Mode） | 中               | 中              |
+| **学习曲线**   | 平缓     | 平缓           | 平缓                      | 陡峭（Lua）                   | 陡峭（Lua）      | 平缓（Java）    |
+| **适用场景**   | 遗留系统 | Netflix 技术栈 | Spring Cloud 生态         | 云原生、多语言                | 云原生、高性能   | Java 生态       |
+
+## 致敬来源
+
+本题参考自 [JavaGuide](https://github.com/Snailclimb/JavaGuide)，文件路径：`distributed-system/api-gateway.md`。
+请在正式使用前重新撰写以避免版权问题。

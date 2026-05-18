@@ -1,0 +1,72 @@
+---
+id: jg-java-concurrent-如何使用-synchronized-175
+title: 如何使用 synchronized？
+direction: java
+category: java-concurrent
+difficulty: L2
+tags: [java-concurrent, lock, synchronized]
+source_repo: Snailclimb/JavaGuide
+source_file: java/concurrent/java-concurrent-questions-02.md
+key_points: []   # TODO: 用 LLM 生成评分参考点
+status: draft    # draft | reviewed | published
+---
+
+## 题目
+
+如何使用 synchronized？
+
+## 参考答案
+
+`synchronized` 关键字的使用方式主要有下面 3 种：
+
+1. 修饰实例方法
+2. 修饰静态方法
+3. 修饰代码块
+
+**1、修饰实例方法** （锁当前对象实例）
+
+给当前对象实例加锁，进入同步代码前要获得 **当前对象实例的锁** 。
+
+```java
+synchronized void method() {
+    //业务代码
+}
+```
+
+**2、修饰静态方法** （锁当前类）
+
+给当前类加锁，会作用于类的所有对象实例 ，进入同步代码前要获得 **当前 class 的锁**。
+
+这是因为静态成员不属于任何一个实例对象，归整个类所有，不依赖于类的特定实例，被类的所有实例共享。
+
+```java
+synchronized static void method() {
+    //业务代码
+}
+```
+
+静态 `synchronized` 方法和非静态 `synchronized` 方法之间的调用互斥么？不互斥！如果一个线程 A 调用一个实例对象的非静态 `synchronized` 方法，而线程 B 需要调用这个实例对象所属类的静态 `synchronized` 方法，是允许的，不会发生互斥现象，因为访问静态 `synchronized` 方法占用的锁是当前类的锁，而访问非静态 `synchronized` 方法占用的锁是当前实例对象锁。
+
+**3、修饰代码块** （锁指定对象/类）
+
+对括号里指定的对象/类加锁：
+
+- `synchronized(object)` 表示进入同步代码块前要获得 **给定对象的锁**。
+- `synchronized(类.class)` 表示进入同步代码块前要获得 **给定 Class 的锁**
+
+```java
+synchronized(this) {
+    //业务代码
+}
+```
+
+**总结：**
+
+- `synchronized` 关键字加到 `static` 静态方法和 `synchronized(class)` 代码块上都是是给 Class 类上锁；
+- `synchronized` 关键字加到实例方法上是给对象实例上锁；
+- 尽量不要使用 `synchronized(String a)` 因为 JVM 中，字符串常量池具有缓存功能。
+
+## 致敬来源
+
+本题参考自 [JavaGuide](https://github.com/Snailclimb/JavaGuide)，文件路径：`java/concurrent/java-concurrent-questions-02.md`。
+请在正式使用前重新撰写以避免版权问题。

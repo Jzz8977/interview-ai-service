@@ -1,0 +1,31 @@
+---
+id: jg-high-performance-什么是读写分离-873
+title: 什么是读写分离？
+direction: java
+category: high-performance
+difficulty: L2
+tags: [high-performance]
+source_repo: Snailclimb/JavaGuide
+source_file: high-performance/read-and-write-separation-and-library-subtable.md
+key_points: []   # TODO: 用 LLM 生成评分参考点
+status: draft    # draft | reviewed | published
+---
+
+## 题目
+
+什么是读写分离？
+
+## 参考答案
+
+顾名思义，根据读写分离的名字，我们就可以知道：**读写分离主要是为了将对数据库的读写操作分散到不同的数据库节点上。** 这样的话，就能够小幅提升写性能，大幅提升读性能。
+
+我简单画了一张图来帮助不太清楚读写分离的小伙伴理解。
+
+![读写分离示意图](https://oss.javaguide.cn/github/javaguide/high-performance/read-and-write-separation-and-library-subtable/read-and-write-separation.png)
+
+一般情况下，我们都会选择一主多从，也就是一台主数据库负责写，其他的从数据库负责读。主库和从库之间会进行数据同步，以保证从库中数据的准确性。这样的架构实现起来比较简单，并且也符合系统的写少读多的特点。
+
+## 致敬来源
+
+本题参考自 [JavaGuide](https://github.com/Snailclimb/JavaGuide)，文件路径：`high-performance/read-and-write-separation-and-library-subtable.md`。
+请在正式使用前重新撰写以避免版权问题。

@@ -1,0 +1,80 @@
+---
+id: jg-sql-返回购买-prod_id-为-br01-的产品的所有顾客的电子邮件-一-372
+title: 返回购买 prod_id 为 BR01 的产品的所有顾客的电子邮件（一）
+direction: java
+category: sql
+difficulty: L2
+tags: [sql]
+source_repo: Snailclimb/JavaGuide
+source_file: database/sql/sql-questions-01.md
+key_points: []   # TODO: 用 LLM 生成评分参考点
+status: draft    # draft | reviewed | published
+---
+
+## 题目
+
+返回购买 prod_id 为 BR01 的产品的所有顾客的电子邮件（一）
+
+## 参考答案
+
+你想知道订购 BR01 产品的日期，有表 `OrderItems` 代表订单商品信息表，`prod_id` 为产品 id；`Orders` 表代表订单表有 `cust_id` 代表顾客 id 和订单日期 `order_date`；`Customers` 表含有 `cust_email` 顾客邮件和 `cust_id` 顾客 id
+
+`OrderItems` 表：
+
+| prod_id | order_num |
+| ------- | --------- |
+| BR01    | a0001     |
+| BR01    | a0002     |
+| BR02    | a0003     |
+| BR02    | a0013     |
+
+`Orders` 表：
+
+| order_num | cust_id | order_date          |
+| --------- | ------- | ------------------- |
+| a0001     | cust10  | 2022-01-01 00:00:00 |
+| a0002     | cust1   | 2022-01-01 00:01:00 |
+| a0003     | cust1   | 2022-01-02 00:00:00 |
+| a0013     | cust2   | 2022-01-01 00:20:00 |
+
+`Customers` 表代表顾客信息，`cust_id` 为顾客 id，`cust_email` 为顾客 email
+
+| cust_id | cust_email        |
+| ------- | ----------------- |
+| cust10  | <cust10@cust.com> |
+| cust1   | <cust1@cust.com>  |
+| cust2   | <cust2@cust.com>  |
+
+【问题】返回购买 `prod_id` 为 `BR01` 的产品的所有顾客的电子邮件（`Customers` 表中的 `cust_email`），结果无需排序。
+
+提示：这涉及 `SELECT` 语句，最内层的从 `OrderItems` 表返回 `order_num`，中间的从 `Customers` 表返回 `cust_id`。
+
+答案：
+
+```sql
+# 写法 1：子查询
+SELECT cust_email
+FROM Customers
+WHERE cust_id IN (SELECT cust_id
+    FROM Orders
+    WHERE order_num IN (SELECT order_num
+        FROM OrderItems
+        WHERE prod_id = 'BR01'))
+
+# 写法 2: 连接表（inner join）
+SELECT c.cust_email
+FROM OrderItems a,Orders b,Customers c
+WHERE a.order_num = b.order_num AND b.cust_id = c.cust_id AND a.prod_id = 'BR01'
+
+# 写法 3：连接表（left join）
+SELECT c.cust_email
+FROM Orders a LEFT JOIN
+  OrderItems b ON a.order_num = b.order_num LEFT JOIN
+  Customers c ON a.cust_id = c.cust_id
+WHERE b.prod_id = 'BR01'
+```
+
+## 致敬来源
+
+本题参考自 [JavaGuide](https://github.com/Snailclimb/JavaGuide)，文件路径：`database/sql/sql-questions-01.md`。
+请在正式使用前重新撰写以避免版权问题。

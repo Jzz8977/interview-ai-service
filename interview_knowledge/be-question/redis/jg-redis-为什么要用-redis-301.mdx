@@ -1,0 +1,39 @@
+---
+id: jg-redis-为什么要用-redis-301
+title: 为什么要用 Redis？
+direction: java
+category: redis
+difficulty: L4
+tags: [redis, lock, memory, cache]
+source_repo: Snailclimb/JavaGuide
+source_file: database/redis/redis-questions-01.md
+key_points: []   # TODO: 用 LLM 生成评分参考点
+status: draft    # draft | reviewed | published
+---
+
+## 题目
+
+为什么要用 Redis？
+
+## 参考答案
+
+**1、访问速度更快**
+
+传统数据库数据保存在磁盘，而 Redis 基于内存，内存的访问速度比磁盘快很多。引入 Redis 之后，我们可以把一些高频访问的数据放到 Redis 中，这样下次就可以直接从内存中读取，速度可以提升几十倍甚至上百倍。
+
+**2、高并发**
+
+一般像 MySQL 这类的数据库的 QPS 大概都在 4k 左右（4 核 8g），但是使用 Redis 缓存之后很容易达到 5w+，甚至能达到 10w+（就单机 Redis 的情况，Redis 集群的话会更高）。
+
+> QPS（Query Per Second）：服务器每秒可以执行的查询次数；
+
+由此可见，直接操作缓存能够承受的数据库请求数量是远远大于直接访问数据库的，所以我们可以考虑把数据库中的部分数据转移到缓存中去，这样用户的一部分请求会直接到缓存这里而不用经过数据库。进而，我们也就提高了系统整体的并发。
+
+**3、功能全面**
+
+Redis 除了可以用作缓存之外，还可以用于分布式锁、限流、消息队列、延时队列等场景，功能强大！
+
+## 致敬来源
+
+本题参考自 [JavaGuide](https://github.com/Snailclimb/JavaGuide)，文件路径：`database/redis/redis-questions-01.md`。
+请在正式使用前重新撰写以避免版权问题。

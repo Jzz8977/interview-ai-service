@@ -1,0 +1,44 @@
+---
+id: jg-sql-检索所有列-344
+title: 检索所有列
+direction: java
+category: sql
+difficulty: L2
+tags: [sql]
+source_repo: Snailclimb/JavaGuide
+source_file: database/sql/sql-questions-01.md
+key_points: []   # TODO: 用 LLM 生成评分参考点
+status: draft    # draft | reviewed | published
+---
+
+## 题目
+
+检索所有列
+
+## 参考答案
+
+现在有 `Customers` 表（表中含有列 `cust_id` 代表客户 id，`cust_name` 代表客户姓名）
+
+| cust_id | cust_name |
+| ------- | --------- |
+| a1      | andy      |
+| a2      | ben       |
+| a3      | tony      |
+| a4      | tom       |
+| a5      | an        |
+| a6      | lee       |
+| a7      | hex       |
+
+需要编写 SQL 语句，检索所有列。
+
+答案：
+
+```sql
+SELECT cust_id, cust_name
+FROM Customers
+```
+
+## 致敬来源
+
+本题参考自 [JavaGuide](https://github.com/Snailclimb/JavaGuide)，文件路径：`database/sql/sql-questions-01.md`。
+请在正式使用前重新撰写以避免版权问题。

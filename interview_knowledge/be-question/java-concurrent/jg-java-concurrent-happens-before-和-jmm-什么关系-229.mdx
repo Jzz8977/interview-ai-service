@@ -1,0 +1,33 @@
+---
+id: jg-java-concurrent-happens-before-和-jmm-什么关系-229
+title: happens-before 和 JMM 什么关系？
+direction: java
+category: java-concurrent
+difficulty: L4
+tags: [java-concurrent, volatile, jvm, memory]
+source_repo: Snailclimb/JavaGuide
+source_file: java/concurrent/jmm.md
+key_points: []   # TODO: 用 LLM 生成评分参考点
+status: draft    # draft | reviewed | published
+---
+
+## 题目
+
+happens-before 和 JMM 什么关系？
+
+## 参考答案
+
+happens-before 与 JMM 的关系如下图所示：
+
+![jmm-vs-happens-before](https://oss.javaguide.cn/github/javaguide/java/concurrent/jmm-vs-happens-before.png)
+
+- JMM 向程序员提供了 **“ happens-before 规则 ”**（如程序顺序规则、`volatile` 变量规则等）。这是一种 **“ 强内存模型 ”** 的假象：程序员不需要关心底层复杂的重排序细节，只需要按照这些规则编写代码，就能保证多线程下的内存可见性。
+- JVM 在执行时，会将 happens-before 规则映射到具体的实现上。为了在保证正确性的前提下不丧失性能，JMM 只会 **“ 禁止影响执行结果的重排序 ”**。对于不影响单线程执行结果的重排序，JMM 是允许的。
+- 最底层是编译器和处理器真实的 **“ 重排序规则 ”**。
+
+总结来说，JMM 就像是一个中间层：它向上通过 happens-before 为程序员提供简单的编程模型；向下通过禁止特定重排序，利用底层硬件性能。这种设计既保证了多线程的安全性，又最大限度释放了硬件的性能。
+
+## 致敬来源
+
+本题参考自 [JavaGuide](https://github.com/Snailclimb/JavaGuide)，文件路径：`java/concurrent/jmm.md`。
+请在正式使用前重新撰写以避免版权问题。

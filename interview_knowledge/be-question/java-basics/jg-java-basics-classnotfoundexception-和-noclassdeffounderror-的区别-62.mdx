@@ -1,0 +1,26 @@
+---
+id: jg-java-basics-classnotfoundexception-和-noclassdeffounderror-的区别-62
+title: ClassNotFoundException 和 NoClassDefFoundError 的区别
+direction: java
+category: java-basics
+difficulty: L2
+tags: [java-basics, jvm]
+source_repo: Snailclimb/JavaGuide
+source_file: java/basis/java-basic-questions-03.md
+key_points: []   # TODO: 用 LLM 生成评分参考点
+status: draft    # draft | reviewed | published
+---
+
+## 题目
+
+ClassNotFoundException 和 NoClassDefFoundError 的区别
+
+## 参考答案
+
+- `ClassNotFoundException` 是Exception，发生在使用反射等动态加载时找不到类，是可预期的，可以捕获处理。
+- `NoClassDefFoundError` 是Error，是编译时存在的类，在运行时链接不到了（比如 jar 包缺失），是环境问题，导致 JVM 无法继续。
+
+## 致敬来源
+
+本题参考自 [JavaGuide](https://github.com/Snailclimb/JavaGuide)，文件路径：`java/basis/java-basic-questions-03.md`。
+请在正式使用前重新撰写以避免版权问题。

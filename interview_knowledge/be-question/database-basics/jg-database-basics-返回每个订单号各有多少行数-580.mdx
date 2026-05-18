@@ -1,0 +1,50 @@
+---
+id: jg-database-basics-返回每个订单号各有多少行数-580
+title: 返回每个订单号各有多少行数
+direction: java
+category: database-basics
+difficulty: L2
+tags: [database-basics]
+source_repo: Snailclimb/JavaGuide
+source_file: database/sql/sql-questions-01.md
+key_points: []   # TODO: 用 LLM 生成评分参考点
+status: draft    # draft | reviewed | published
+---
+
+## 题目
+
+返回每个订单号各有多少行数
+
+## 参考答案
+
+`OrderItems` 表包含每个订单的每个产品
+
+| order_num |
+| --------- |
+| a002      |
+| a002      |
+| a002      |
+| a004      |
+| a007      |
+
+【问题】编写 SQL 语句，返回每个订单号（`order_num`）各有多少行数（`order_lines`），并按 `order_lines` 对结果进行升序排序。
+
+答案：
+
+```sql
+SELECT order_num, Count(order_num) AS order_lines
+FROM OrderItems
+GROUP BY order_num
+ORDER BY order_lines
+```
+
+知识点：
+
+1. `count(*)`,`count(列名)`都可以，区别在于，`count(列名)`是统计非 NULL 的行数；
+2. `order by` 最后执行，所以可以使用列别名；
+3. 分组聚合一定不要忘记加上 `group by` ,不然只会有一行结果。
+
+## 致敬来源
+
+本题参考自 [JavaGuide](https://github.com/Snailclimb/JavaGuide)，文件路径：`database/sql/sql-questions-01.md`。
+请在正式使用前重新撰写以避免版权问题。

@@ -1,0 +1,61 @@
+---
+id: jg-database-basics-返回购买价格为-10-美元或以上产品的顾客列表-584
+title: 返回购买价格为 10 美元或以上产品的顾客列表
+direction: java
+category: database-basics
+difficulty: L2
+tags: [database-basics]
+source_repo: Snailclimb/JavaGuide
+source_file: database/sql/sql-questions-01.md
+key_points: []   # TODO: 用 LLM 生成评分参考点
+status: draft    # draft | reviewed | published
+---
+
+## 题目
+
+返回购买价格为 10 美元或以上产品的顾客列表
+
+## 参考答案
+
+`OrderItems` 表示订单商品表，含有字段订单号：`order_num`、订单价格：`item_price`；`Orders` 表代表订单信息表，含有顾客 `id：cust_id` 和订单号：`order_num`
+
+`OrderItems` 表:
+
+| order_num | item_price |
+| --------- | ---------- |
+| a1        | 10         |
+| a2        | 1          |
+| a2        | 1          |
+| a4        | 2          |
+| a5        | 5          |
+| a2        | 1          |
+| a7        | 7          |
+
+`Orders` 表：
+
+| order_num | cust_id |
+| --------- | ------- |
+| a1        | cust10  |
+| a2        | cust1   |
+| a2        | cust1   |
+| a4        | cust2   |
+| a5        | cust5   |
+| a2        | cust1   |
+| a7        | cust7   |
+
+【问题】使用子查询，返回购买价格为 10 美元或以上产品的顾客列表，结果无需排序。
+
+答案：
+
+```sql
+SELECT cust_id
+FROM Orders
+WHERE order_num IN (SELECT DISTINCT order_num
+    FROM OrderItems
+    where item_price >= 10)
+```
+
+## 致敬来源
+
+本题参考自 [JavaGuide](https://github.com/Snailclimb/JavaGuide)，文件路径：`database/sql/sql-questions-01.md`。
+请在正式使用前重新撰写以避免版权问题。

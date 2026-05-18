@@ -1,0 +1,36 @@
+---
+id: jg-high-performance-kafka-是什么-主要应用场景有哪些-849
+title: Kafka 是什么？主要应用场景有哪些？
+direction: java
+category: high-performance
+difficulty: L2
+tags: [high-performance, persistence]
+source_repo: Snailclimb/JavaGuide
+source_file: high-performance/message-queue/kafka-questions-01.md
+key_points: []   # TODO: 用 LLM 生成评分参考点
+status: draft    # draft | reviewed | published
+---
+
+## 题目
+
+Kafka 是什么？主要应用场景有哪些？
+
+## 参考答案
+
+Kafka 是一个分布式流式处理平台。这到底是什么意思呢？
+
+流平台具有三个关键功能：
+
+1. **消息队列**：发布和订阅消息流，这个功能类似于消息队列，这也是 Kafka 也被归类为消息队列的原因。
+2. **容错的持久方式存储记录消息流**：Kafka 会把消息持久化到磁盘，有效避免了消息丢失的风险。
+3. **流式处理平台：** 在消息发布的时候进行处理，Kafka 提供了一个完整的流式处理类库。
+
+Kafka 主要有两大应用场景：
+
+1. **消息队列**：建立实时流数据管道，以可靠地在系统或应用程序之间获取数据。
+2. **数据处理：** 构建实时的流数据处理程序来转换或处理数据流。
+
+## 致敬来源
+
+本题参考自 [JavaGuide](https://github.com/Snailclimb/JavaGuide)，文件路径：`high-performance/message-queue/kafka-questions-01.md`。
+请在正式使用前重新撰写以避免版权问题。

@@ -1,0 +1,29 @@
+---
+id: jg-system-design-mybatis-的-xml-映射文件中-不同的-xml-映射文件-id-是否可以重复-748
+title: MyBatis 的 xml 映射文件中，不同的 xml 映射文件，id 是否可以重复？
+direction: java
+category: system-design
+difficulty: L2
+tags: [system-design]
+source_repo: Snailclimb/JavaGuide
+source_file: system-design/framework/mybatis/mybatis-interview.md
+key_points: []   # TODO: 用 LLM 生成评分参考点
+status: draft    # draft | reviewed | published
+---
+
+## 题目
+
+MyBatis 的 xml 映射文件中，不同的 xml 映射文件，id 是否可以重复？
+
+## 参考答案
+
+注：我出的。
+
+答：不同的 xml 映射文件，如果配置了 namespace，那么 id 可以重复；如果没有配置 namespace，那么 id 不能重复；毕竟 namespace 不是必须的，只是最佳实践而已。
+
+原因就是 namespace+id 是作为 `Map<String, MappedStatement>` 的 key 使用的，如果没有 namespace，就剩下 id，那么，id 重复会导致数据互相覆盖。有了 namespace，自然 id 就可以重复，namespace 不同，namespace+id 自然也就不同。
+
+## 致敬来源
+
+本题参考自 [JavaGuide](https://github.com/Snailclimb/JavaGuide)，文件路径：`system-design/framework/mybatis/mybatis-interview.md`。
+请在正式使用前重新撰写以避免版权问题。

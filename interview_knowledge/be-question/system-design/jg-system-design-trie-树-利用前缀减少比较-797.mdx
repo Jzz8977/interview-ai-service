@@ -1,0 +1,141 @@
+---
+id: jg-system-design-trie-树-利用前缀减少比较-797
+title: Trie 树：利用前缀减少比较
+direction: java
+category: system-design
+difficulty: L3
+tags: [system-design]
+source_repo: Snailclimb/JavaGuide
+source_file: system-design/security/sentive-words-filter.md
+key_points: []   # TODO: 用 LLM 生成评分参考点
+status: draft    # draft | reviewed | published
+---
+
+## 题目
+
+Trie 树：利用前缀减少比较
+
+## 参考答案
+
+**Trie 树**（发音为 /ˈtraɪ/）也称为字典树、前缀树，通过**空间换时间**的策略优化暴力匹配。核心思想是：利用字符串的**公共前缀**来减少存储空间和查询时间的开销。
+
+浏览器搜索框的关键词提示功能就可以基于 Trie 树实现：
+
+![浏览器 Trie 树效果展示](https://oss.javaguide.cn/github/javaguide/system-design/security/brower-trie.png)
+
+#### 基本性质
+
+Trie 树具有以下 3 个基本性质：
+
+1. **根节点不包含字符**，除根节点外每一个节点只包含一个字符。
+2. **从根节点到某一节点**，路径上经过的字符连接起来，就是该节点对应的字符串。
+3. **每个节点的所有子节点包含的字符都不相同**。
+
+#### 结构示例
+
+假设敏感词库中有以下词汇：
+
+- 高清视频
+- 高清 CV
+- 东京冷
+- 东京热
+
+构造的 Trie 树结构如下（红色节点表示字符串终止）：
+
+![敏感词 Trie 树](https://oss.javaguide.cn/github/javaguide/system-design/security/sensitive-word-trie.png)
+
+当查找字符串“东京热”时，将其拆分为单个字符“东”、“京”、“热”，然后从根节点逐层匹配。
+
+#### 与暴力匹配的对比
+
+假设词库为 `["she", "he", "his", "hers"]`，在文本 `"ushers"` 中查找：
+
+| 算法     | 匹配过程                 | 字符比较次数 |
+| -------- | ------------------------ | ------------ |
+| 暴力匹配 | 分别用 4 个词扫描文本    | 约 24 次¹    |
+| Trie 树  | 从每个位置开始，沿树匹配 | 约 10 次     |
+
+> ¹ 此处为简化估算（词数 × 文本长度），实际最坏比较次数取决于每个词的长度与文本位置，会更高。
+
+Trie 树的优势在于：**所有敏感词共享同一棵树**，一次遍历就能尝试匹配所有词。
+
+#### 复杂度分析
+
+| 指标       | HashMap 实现 | 数组实现     |
+| ---------- | ------------ | ------------ |
+| 预处理     | O(n × m)     | O(n × m × σ) |
+| 查询时间   | O(L × m)     | O(L × m)     |
+| 空间复杂度 | O(n × m)     | O(n × m × σ) |
+
+> σ 为字符集大小（汉字约 2 万，ASCII 仅 128）。本文代码示例采用 `HashMap` 实现，适合中文等大字符集；数组实现适合小字符集（如纯英文）。
+
+#### 代码示例
+
+```java
+public class SimpleTrie {
+    private static class Node {
+        Map<Character, Node> children = new HashMap<>();
+        boolean isEnd;
+    }
+
+    private final Node root = new Node();
+
+    // 添加敏感词
+    public void addWord(String word) {
+        Node node = root;
+        for (char c : word.toCharArray()) {
+            node = node.children.computeIfAbsent(c, k -> new Node());
+        }
+        node.isEnd = true;
+    }
+
+    // 检测文本中是否包含敏感词
+    public boolean contains(String text) {
+        for (int i = 0; i < text.length(); i++) {
+            Node node = root;
+            for (int j = i; j < text.length(); j++) {
+                node = node.children.get(text.charAt(j));
+                if (node == null) break;
+                if (node.isEnd) return true;
+            }
+        }
+        return false;
+    }
+
+    // 获取文本中所有匹配的敏感词
+    public List<String> matchAll(String text) {
+        List<String> result = new ArrayList<>();
+        for (int i = 0; i < text.length(); i++) {
+            Node node = root;
+            for (int j = i; j < text.length(); j++) {
+                node = node.children.get(text.charAt(j));
+                if (node == null) break;
+                if (node.isEnd) {
+                    result.add(text.substring(i, j + 1));
+                }
+            }
+        }
+        return result;
+    }
+}
+```
+
+#### Trie 树的局限性
+
+虽然 Trie 树相比暴力匹配有显著提升，但仍存在**回溯问题**：
+
+在文本 `"ushers"` 中查找词库 `["she", "he", "his"]`：
+
+1. 从位置 1 开始，匹配 `"s" → "h" → "e"`，找到 `"she"`
+2. 匹配完成后，**回到位置 2**，重新匹配 `"h" → "e"`，找到 `"he"`
+
+这种“匹配失败后回退到下一位置重新开始”的策略，在最坏情况下（如文本 `"aaaaaaaa"` 匹配词 `"aaaaab"`）会退化到 O(L × m)。
+
+能否做到**完全不回溯**？这就引出了 AC 自动机。
+
+**注意**：[Apache Commons Collections](https://mvnrepository.com/artifact/org.apache.commons/commons-collections4) 提供的 `PatriciaTrie` 是基于**位操作**的压缩二进制 Trie（PATRICIA = Practical Algorithm To Retrieve Information Coded In Alphanumeric），与本文描述的**字符级 Trie** 原理不同，不适合直接用于中文敏感词过滤场景。
+
+## 致敬来源
+
+本题参考自 [JavaGuide](https://github.com/Snailclimb/JavaGuide)，文件路径：`system-design/security/sentive-words-filter.md`。
+请在正式使用前重新撰写以避免版权问题。

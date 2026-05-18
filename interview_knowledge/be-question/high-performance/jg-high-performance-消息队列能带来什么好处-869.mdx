@@ -1,0 +1,52 @@
+---
+id: jg-high-performance-消息队列能带来什么好处-869
+title: 消息队列能带来什么好处？
+direction: java
+category: high-performance
+difficulty: L3
+tags: [high-performance]
+source_repo: Snailclimb/JavaGuide
+source_file: high-performance/message-queue/rocketmq-questions.md
+key_points: []   # TODO: 用 LLM 生成评分参考点
+status: draft    # draft | reviewed | published
+---
+
+## 题目
+
+消息队列能带来什么好处？
+
+## 参考答案
+
+总结起来就是三个关键词：**异步、解耦、削峰**。这不仅是消息队列的核心价值，更是分布式架构设计的重要思想。
+
+```mermaid
+flowchart LR
+    subgraph MQ["消息队列三大应用场景"]
+        style MQ fill:#F0F2F5,stroke:#E0E6ED,stroke-width:1.5px
+        Async["异步处理"]
+        Decouple["解耦"]
+        Peak["削峰"]
+    end
+
+    Async --> A1["提高响应速度"]
+    Async --> A2["提升用户体验"]
+
+    Decouple --> D1["降低系统耦合"]
+    Decouple --> D2["提高扩展性"]
+
+    Peak --> P1["缓解系统压力"]
+    Peak --> P2["保证系统稳定"]
+
+    classDef app fill:#4CA497,color:#fff,rx:10,ry:10
+    classDef benefit fill:#00838F,color:#fff,rx:10,ry:10
+
+    class Async,Decouple,Peak app
+    class A1,A2,D1,D2,P1,P2 benefit
+
+    linkStyle default stroke-width:1.5px,opacity:0.8
+```
+
+## 致敬来源
+
+本题参考自 [JavaGuide](https://github.com/Snailclimb/JavaGuide)，文件路径：`high-performance/message-queue/rocketmq-questions.md`。
+请在正式使用前重新撰写以避免版权问题。

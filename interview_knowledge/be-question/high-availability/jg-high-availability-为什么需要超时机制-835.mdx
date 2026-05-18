@@ -1,0 +1,29 @@
+---
+id: jg-high-availability-为什么需要超时机制-835
+title: 为什么需要超时机制？
+direction: java
+category: high-availability
+difficulty: L4
+tags: [high-availability]
+source_repo: Snailclimb/JavaGuide
+source_file: high-availability/timeout-and-retry.md
+key_points: []   # TODO: 用 LLM 生成评分参考点
+status: draft    # draft | reviewed | published
+---
+
+## 题目
+
+为什么需要超时机制？
+
+## 参考答案
+
+如果没有设置超时的话，就可能会导致 **服务端连接数爆炸** 和 **大量请求堆积** 的问题。
+
+这些堆积的连接和请求会消耗系统资源，影响新收到的请求的处理。严重的情况下，甚至会拖垮整个系统或者服务。
+
+> 我之前在实际项目就遇到过类似的问题，整个网站无法正常处理请求，服务器负载直接快被拉满。后面发现原因是项目超时设置错误加上客户端请求处理异常，导致服务端连接数直接接近 40w+，这么多堆积的连接直接把系统干趴了。
+
+## 致敬来源
+
+本题参考自 [JavaGuide](https://github.com/Snailclimb/JavaGuide)，文件路径：`high-availability/timeout-and-retry.md`。
+请在正式使用前重新撰写以避免版权问题。

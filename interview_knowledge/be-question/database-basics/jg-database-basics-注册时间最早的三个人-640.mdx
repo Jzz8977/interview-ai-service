@@ -1,0 +1,55 @@
+---
+id: jg-database-basics-注册时间最早的三个人-640
+title: 注册时间最早的三个人
+direction: java
+category: database-basics
+difficulty: L2
+tags: [database-basics]
+source_repo: Snailclimb/JavaGuide
+source_file: database/sql/sql-questions-05.md
+key_points: []   # TODO: 用 LLM 生成评分参考点
+status: draft    # draft | reviewed | published
+---
+
+## 题目
+
+注册时间最早的三个人
+
+## 参考答案
+
+**描述**：
+
+现有用户信息表 `user_info`（`uid` 用户 ID，`nick_name` 昵称, `achievement` 成就值, `level` 等级, `job` 职业方向, `register_time` 注册时间）：
+
+| id  | uid  | nick_name    | achievement | level | job  | register_time       |
+| --- | ---- | ------------ | ----------- | ----- | ---- | ------------------- |
+| 1   | 1001 | 牛客 1 号    | 19          | 0     | 算法 | 2020-01-01 10:00:00 |
+| 2   | 1002 | 牛客 2 号    | 1200        | 3     | 算法 | 2020-02-01 10:00:00 |
+| 3   | 1003 | 牛客 3 号 ♂ | 22          | 0     | 算法 | 2020-01-02 10:00:00 |
+| 4   | 1004 | 牛客 4 号    | 25          | 0     | 算法 | 2020-01-02 11:00:00 |
+| 5   | 1005 | 牛客 555 号  | 4000        | 7     | C++  | 2020-01-11 10:00:00 |
+| 6   | 1006 | 666666       | 3000        | 6     | C++  | 2020-11-01 10:00:00 |
+
+请从中找到注册时间最早的 3 个人。由示例数据结果输出如下：
+
+| uid  | nick_name    | register_time       |
+| ---- | ------------ | ------------------- |
+| 1001 | 牛客 1       | 2020-01-01 10:00:00 |
+| 1003 | 牛客 3 号 ♂ | 2020-01-02 10:00:00 |
+| 1004 | 牛客 4 号    | 2020-01-02 11:00:00 |
+
+解释：按注册时间排序后选取前三名，输出其用户 ID、昵称、注册时间。
+
+**答案**：
+
+```sql
+SELECT uid, nick_name, register_time
+    FROM user_info
+    ORDER BY register_time
+    LIMIT 3
+```
+
+## 致敬来源
+
+本题参考自 [JavaGuide](https://github.com/Snailclimb/JavaGuide)，文件路径：`database/sql/sql-questions-05.md`。
+请在正式使用前重新撰写以避免版权问题。

@@ -1,0 +1,56 @@
+---
+id: jg-database-basics-检索每个顾客的名称和所有的订单号-二-595
+title: 检索每个顾客的名称和所有的订单号（二）
+direction: java
+category: database-basics
+difficulty: L2
+tags: [database-basics]
+source_repo: Snailclimb/JavaGuide
+source_file: database/sql/sql-questions-01.md
+key_points: []   # TODO: 用 LLM 生成评分参考点
+status: draft    # draft | reviewed | published
+---
+
+## 题目
+
+检索每个顾客的名称和所有的订单号（二）
+
+## 参考答案
+
+`Orders` 表代表订单信息含有订单号 `order_num` 和顾客 id `cust_id`
+
+| order_num | cust_id  |
+| --------- | -------- |
+| a1        | cust10   |
+| a2        | cust1    |
+| a3        | cust2    |
+| a4        | cust22   |
+| a5        | cust221  |
+| a7        | cust2217 |
+
+`Customers` 表代表顾客信息含有顾客 id `cust_id` 和 顾客名称 `cust_name`
+
+| cust_id  | cust_name |
+| -------- | --------- |
+| cust10   | andy      |
+| cust1    | ben       |
+| cust2    | tony      |
+| cust22   | tom       |
+| cust221  | an        |
+| cust2217 | hex       |
+| cust40   | ace       |
+
+【问题】检索每个顾客的名称（`Customers` 表中的 `cust_name`）和所有的订单号（Orders 表中的 `order_num`），列出所有的顾客，即使他们没有下过订单。最后根据顾客姓名 `cust_name` 升序返回。
+
+```sql
+SELECT cust_name, order_num
+FROM Customers
+LEFT JOIN Orders
+USING(cust_id)
+ORDER BY cust_name
+```
+
+## 致敬来源
+
+本题参考自 [JavaGuide](https://github.com/Snailclimb/JavaGuide)，文件路径：`database/sql/sql-questions-01.md`。
+请在正式使用前重新撰写以避免版权问题。

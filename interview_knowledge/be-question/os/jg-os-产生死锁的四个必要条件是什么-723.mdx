@@ -1,0 +1,36 @@
+---
+id: jg-os-产生死锁的四个必要条件是什么-723
+title: 产生死锁的四个必要条件是什么？
+direction: common
+category: os
+difficulty: L2
+tags: [os, lock]
+source_repo: Snailclimb/JavaGuide
+source_file: cs-basics/operating-system/operating-system-basic-questions-01.md
+key_points: []   # TODO: 用 LLM 生成评分参考点
+status: draft    # draft | reviewed | published
+---
+
+## 题目
+
+产生死锁的四个必要条件是什么？
+
+## 参考答案
+
+死锁的发生并不是偶然的，它需要同时满足**四个必要条件**：
+
+1. **互斥**：资源必须处于非共享模式，即一次只有一个进程可以使用。如果另一进程申请该资源，那么必须等待直到该资源被释放为止。
+2. **占有并等待**：一个进程至少应该占有一个资源，并等待另一资源，而该资源被其他进程所占有。
+3. **非抢占**：资源不能被抢占。只能在持有资源的进程完成任务后，该资源才会被释放。
+4. **循环等待**：有一组等待进程 {P0, P1, ..., Pn}，P0 等待的资源被 P1 占有，P1 等待的资源被 P2 占有，...，Pn-1 等待的资源被 Pn 占有，Pn 等待的资源被 P0 占有。
+
+**注意**：这四个条件是产生死锁的 **必要条件**，也就是说只要系统发生死锁，这些条件必然成立，而只要上述条件之一不满足，就不会发生死锁。
+
+下面是百度百科对必要条件的解释：
+
+> 如果没有事物情况 A，则必然没有事物情况 B，也就是说如果有事物情况 B 则一定有事物情况 A，那么 A 就是 B 的必要条件。从逻辑学上看，B 能推导出 A，A 就是 B 的必要条件，等价于 B 是 A 的充分条件。
+
+## 致敬来源
+
+本题参考自 [JavaGuide](https://github.com/Snailclimb/JavaGuide)，文件路径：`cs-basics/operating-system/operating-system-basic-questions-01.md`。
+请在正式使用前重新撰写以避免版权问题。

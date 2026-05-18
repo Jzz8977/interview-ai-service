@@ -1,0 +1,46 @@
+---
+id: jg-high-performance-静态资源是如何被缓存到-cdn-节点中的-842
+title: 静态资源是如何被缓存到 CDN 节点中的？
+direction: java
+category: high-performance
+difficulty: L3
+tags: [high-performance, cache]
+source_repo: Snailclimb/JavaGuide
+source_file: high-performance/cdn.md
+key_points: []   # TODO: 用 LLM 生成评分参考点
+status: draft    # draft | reviewed | published
+---
+
+## 题目
+
+静态资源是如何被缓存到 CDN 节点中的？
+
+## 参考答案
+
+CDN 缓存静态资源的方式主要有两种：**预热**和**回源**。
+
+- **预热（Prefetch）**：主动将源站的资源推送到 CDN 节点中。这样用户首次请求资源时可以直接从 CDN 节点获取，无需回源，适用于大促活动、热点内容发布等场景。
+
+- **回源（Origin Pull）**：当 CDN 节点上没有用户请求的资源或该资源的缓存已过期时，CDN 节点需要从源站获取最新的资源内容。
+
+> **注意**：当用户请求触发回源时，该请求的响应速度会比未使用 CDN 还慢，因为相比于直接访问源站，多了一层 CDN 节点的调用流程。因此，提高**缓存命中率**是 CDN 优化的关键目标。
+
+CDN 缓存的完整生命周期如下图所示：
+
+![CDN 缓存的完整生命周期](https://oss.javaguide.cn/github/javaguide/high-performance/cdn/cdn-full-life-cycle-of-cdn-cache.png)
+
+如果资源有更新，可以对其进行**刷新**操作，删除 CDN 节点上缓存的旧资源，并强制 CDN 节点在下次请求时回源获取最新资源。
+
+几乎所有云厂商提供的 CDN 服务都具备缓存的刷新和预热功能（下图是阿里云 CDN 服务提供的相应功能）：
+
+![CDN 缓存的刷新和预热](https://oss.javaguide.cn/github/javaguide/high-performance/cdn/cdn-refresh-warm-up.png)
+
+**命中率**和**回源率**是衡量 CDN 服务质量的两个核心指标：
+
+- **命中率**：用户请求直接由 CDN 节点响应的比例，**越高越好**。
+- **回源率**：用户请求需要回源站获取的比例，**越低越好**。
+
+## 致敬来源
+
+本题参考自 [JavaGuide](https://github.com/Snailclimb/JavaGuide)，文件路径：`high-performance/cdn.md`。
+请在正式使用前重新撰写以避免版权问题。

@@ -1,0 +1,34 @@
+---
+id: jg-os-什么是死锁-722
+title: 什么是死锁？
+direction: common
+category: os
+difficulty: L2
+tags: [os, lock]
+source_repo: Snailclimb/JavaGuide
+source_file: cs-basics/operating-system/operating-system-basic-questions-01.md
+key_points: []   # TODO: 用 LLM 生成评分参考点
+status: draft    # draft | reviewed | published
+---
+
+## 题目
+
+什么是死锁？
+
+## 参考答案
+
+死锁（Deadlock）描述的是这样一种情况：多个进程/线程同时被阻塞，它们中的一个或者全部都在等待某个资源被释放。由于进程/线程被无限期地阻塞，因此程序不可能正常终止。
+
+一个最经典的例子就是**“交叉持锁”**。想象有两个线程和两个锁：
+
+- 线程 1 先拿到了锁 A，然后尝试去获取锁 B。
+- 几乎同时，线程 2 拿到了锁 B，然后尝试去获取锁 A。
+
+这时，线程 1 等着线程 2 释放锁 B，而线程 2 等着线程 1 释放锁 A，双方都持有对方需要的资源，并等待对方释放，就形成了一个“死结”。
+
+<img src="https://oss.javaguide.cn/github/javaguide/cs-basics/operating-system/deadlock-two-threads-waiting-for-each-other-to-release-lock.png" style="zoom: 50%;" />
+
+## 致敬来源
+
+本题参考自 [JavaGuide](https://github.com/Snailclimb/JavaGuide)，文件路径：`cs-basics/operating-system/operating-system-basic-questions-01.md`。
+请在正式使用前重新撰写以避免版权问题。

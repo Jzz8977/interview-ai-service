@@ -1,0 +1,44 @@
+---
+id: jg-java-concurrent-reentrantlock-是什么-180
+title: ReentrantLock 是什么？
+direction: java
+category: java-concurrent
+difficulty: L4
+tags: [java-concurrent, lock, synchronized, aqs]
+source_repo: Snailclimb/JavaGuide
+source_file: java/concurrent/java-concurrent-questions-02.md
+key_points: []   # TODO: 用 LLM 生成评分参考点
+status: draft    # draft | reviewed | published
+---
+
+## 题目
+
+ReentrantLock 是什么？
+
+## 参考答案
+
+`ReentrantLock` 实现了 `Lock` 接口，是一个可重入且独占式的锁，和 `synchronized` 关键字类似。不过，`ReentrantLock` 更灵活、更强大，增加了轮询、超时、中断、公平锁和非公平锁等高级功能。
+
+```java
+public class ReentrantLock implements Lock, java.io.Serializable {}
+```
+
+`ReentrantLock` 里面有一个内部类 `Sync`，`Sync` 继承 AQS（`AbstractQueuedSynchronizer`），添加锁和释放锁的大部分操作实际上都是在 `Sync` 中实现的。`Sync` 有公平锁 `FairSync` 和非公平锁 `NonfairSync` 两个子类。
+
+![](https://oss.javaguide.cn/github/javaguide/java/concurrent/reentrantlock-class-diagram.png)
+
+`ReentrantLock` 默认使用非公平锁，也可以通过构造器来显式的指定使用公平锁。
+
+```java
+// 传入一个 boolean 值，true 时为公平锁，false 时为非公平锁
+public ReentrantLock(boolean fair) {
+    sync = fair ? new FairSync() : new NonfairSync();
+}
+```
+
+从上面的内容可以看出， `ReentrantLock` 的底层就是由 AQS 来实现的。关于 AQS 的相关内容推荐阅读 [AQS 详解](https://javaguide.cn/java/concurrent/aqs.html) 这篇文章。
+
+## 致敬来源
+
+本题参考自 [JavaGuide](https://github.com/Snailclimb/JavaGuide)，文件路径：`java/concurrent/java-concurrent-questions-02.md`。
+请在正式使用前重新撰写以避免版权问题。

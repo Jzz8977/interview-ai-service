@@ -1,0 +1,57 @@
+---
+id: jg-system-design-如何使用-jpa-在数据库中非持久化一个字段-792
+title: 如何使用 JPA 在数据库中非持久化一个字段？
+direction: java
+category: system-design
+difficulty: L2
+tags: [system-design, persistence]
+source_repo: Snailclimb/JavaGuide
+source_file: system-design/framework/spring/spring-knowledge-and-questions-summary.md
+key_points: []   # TODO: 用 LLM 生成评分参考点
+status: draft    # draft | reviewed | published
+---
+
+## 题目
+
+如何使用 JPA 在数据库中非持久化一个字段？
+
+## 参考答案
+
+假如我们有下面一个类：
+
+```java
+@Entity(name="USER")
+public class User {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "ID")
+    private Long id;
+
+    @Column(name="USER_NAME")
+    private String userName;
+
+    @Column(name="PASSWORD")
+    private String password;
+
+    private String secrect;
+
+}
+```
+
+如果我们想让`secrect` 这个字段不被持久化，也就是不被数据库存储怎么办？我们可以采用下面几种方法：
+
+```java
+static String transient1; // not persistent because of static
+final String transient2 = "Satish"; // not persistent because of final
+transient String transient3; // not persistent because of transient
+@Transient
+String transient4; // not persistent because of @Transient
+```
+
+一般使用后面两种方式比较多，我个人使用注解的方式比较多。
+
+## 致敬来源
+
+本题参考自 [JavaGuide](https://github.com/Snailclimb/JavaGuide)，文件路径：`system-design/framework/spring/spring-knowledge-and-questions-summary.md`。
+请在正式使用前重新撰写以避免版权问题。

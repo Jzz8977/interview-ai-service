@@ -1,0 +1,34 @@
+---
+id: jg-network-中间人攻击如何避免-666
+title: 中间人攻击如何避免？
+direction: common
+category: network
+difficulty: L4
+tags: [network]
+source_repo: Snailclimb/JavaGuide
+source_file: cs-basics/network/network-attack-means.md
+key_points: []   # TODO: 用 LLM 生成评分参考点
+status: draft    # draft | reviewed | published
+---
+
+## 题目
+
+中间人攻击如何避免？
+
+## 参考答案
+
+既然知道了中间人攻击的原理也知道了他的危险，现在我们看看如何避免。相信我们都遇到过下面这种状况：
+
+![](https://oss.javaguide.cn/p3-juejin/0dde4b76be6240699312d822a3fe1ed3~tplv-k3u1fbpfcp-zoom-1.png)
+
+出现这个界面的很多情况下，都是遇到了中间人攻击的现象，需要对安全证书进行及时地监测。而且大名鼎鼎的 github 网站，也曾遭遇过中间人攻击：
+
+想要避免中间人攻击的方法目前主要有两个：
+
+- 客户端不要轻易相信证书：因为这些证书极有可能是中间人。
+- App 可以提前预埋证书在本地：意思是我们本地提前有一些证书，这样其他证书就不能再起作用了。
+
+## 致敬来源
+
+本题参考自 [JavaGuide](https://github.com/Snailclimb/JavaGuide)，文件路径：`cs-basics/network/network-attack-means.md`。
+请在正式使用前重新撰写以避免版权问题。

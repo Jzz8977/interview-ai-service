@@ -1,0 +1,39 @@
+---
+id: jg-database-basics-什么是-ttl-索引-448
+title: 什么是 TTL 索引？
+direction: java
+category: database-basics
+difficulty: L4
+tags: [database-basics, index]
+source_repo: Snailclimb/JavaGuide
+source_file: database/mongodb/mongodb-questions-02.md
+key_points: []   # TODO: 用 LLM 生成评分参考点
+status: draft    # draft | reviewed | published
+---
+
+## 题目
+
+什么是 TTL 索引？
+
+## 参考答案
+
+TTL 索引提供了一个过期机制，允许为每一个文档设置一个过期时间 `expireAfterSeconds` ，当一个文档达到预设的过期时间之后就会被删除。TTL 索引除了有 `expireAfterSeconds` 属性外，和普通索引一样。
+
+数据过期对于某些类型的信息很有用，比如机器生成的事件数据、日志和会话信息，这些信息只需要在数据库中保存有限的时间。
+
+**TTL 索引运行原理**：
+
+- MongoDB 会开启一个后台线程读取该 TTL 索引的值来判断文档是否过期，但不会保证已过期的数据会立马被删除，因后台线程每 60 秒触发一次删除任务，且如果删除的数据量较大，会存在上一次的删除未完成，而下一次的任务已经开启的情况，导致过期的数据也会出现超过了数据保留时间 60 秒以上的现象。
+- 对于副本集而言，TTL 索引的后台进程只会在 Primary 节点开启，在从节点会始终处于空闲状态，从节点的数据删除是由主库删除后产生的 oplog 来做同步。
+
+**TTL 索引限制**：
+
+- TTL 索引是单字段索引。复合索引不支持 TTL
+- `_id`字段不支持 TTL 索引。
+- 无法在上限集合(Capped Collection)上创建 TTL 索引，因为 MongoDB 无法从上限集合中删除文档。
+- 如果某个字段已经存在非 TTL 索引，那么在该字段上无法再创建 TTL 索引。
+
+## 致敬来源
+
+本题参考自 [JavaGuide](https://github.com/Snailclimb/JavaGuide)，文件路径：`database/mongodb/mongodb-questions-02.md`。
+请在正式使用前重新撰写以避免版权问题。

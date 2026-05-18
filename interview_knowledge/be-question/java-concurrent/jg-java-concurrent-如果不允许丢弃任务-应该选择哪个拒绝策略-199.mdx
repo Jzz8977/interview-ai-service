@@ -1,0 +1,45 @@
+---
+id: jg-java-concurrent-如果不允许丢弃任务-应该选择哪个拒绝策略-199
+title: 如果不允许丢弃任务，应该选择哪个拒绝策略？
+direction: java
+category: java-concurrent
+difficulty: L4
+tags: [java-concurrent, thread-pool]
+source_repo: Snailclimb/JavaGuide
+source_file: java/concurrent/java-concurrent-questions-03.md
+key_points: []   # TODO: 用 LLM 生成评分参考点
+status: draft    # draft | reviewed | published
+---
+
+## 题目
+
+如果不允许丢弃任务，应该选择哪个拒绝策略？
+
+## 参考答案
+
+根据上面对线程池拒绝策略的介绍，相信大家很容易能够得出答案是：`CallerRunsPolicy` 。
+
+这里我们再来结合`CallerRunsPolicy` 的源码来看看：
+
+```java
+public static class CallerRunsPolicy implements RejectedExecutionHandler {
+
+        public CallerRunsPolicy() { }
+
+
+        public void rejectedExecution(Runnable r, ThreadPoolExecutor e) {
+            //只要当前程序没有关闭，就用执行execute方法的线程执行该任务
+            if (!e.isShutdown()) {
+
+                r.run();
+            }
+        }
+    }
+```
+
+从源码可以看出，只要当前程序不关闭就会使用执行`execute`方法的线程执行该任务。
+
+## 致敬来源
+
+本题参考自 [JavaGuide](https://github.com/Snailclimb/JavaGuide)，文件路径：`java/concurrent/java-concurrent-questions-03.md`。
+请在正式使用前重新撰写以避免版权问题。

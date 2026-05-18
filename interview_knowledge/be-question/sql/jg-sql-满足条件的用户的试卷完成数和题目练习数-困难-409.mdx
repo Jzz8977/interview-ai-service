@@ -1,0 +1,136 @@
+---
+id: jg-sql-满足条件的用户的试卷完成数和题目练习数-困难-409
+title: 满足条件的用户的试卷完成数和题目练习数（困难）
+direction: java
+category: sql
+difficulty: L2
+tags: [sql]
+source_repo: Snailclimb/JavaGuide
+source_file: database/sql/sql-questions-03.md
+key_points: []   # TODO: 用 LLM 生成评分参考点
+status: draft    # draft | reviewed | published
+---
+
+## 题目
+
+满足条件的用户的试卷完成数和题目练习数（困难）
+
+## 参考答案
+
+**描述**：
+
+现有用户信息表 user_info（uid 用户 ID，nick_name 昵称, achievement 成就值, level 等级, job 职业方向, register_time 注册时间）：
+
+| id  | uid  | nick_name | achievement | level | job  | register_time       |
+| --- | ---- | --------- | ----------- | ----- | ---- | ------------------- |
+| 1   | 1001 | 牛客 1 号 | 3100        | 7     | 算法 | 2020-01-01 10:00:00 |
+| 2   | 1002 | 牛客 2 号 | 2300        | 7     | 算法 | 2020-01-01 10:00:00 |
+| 3   | 1003 | 牛客 3 号 | 2500        | 7     | 算法 | 2020-01-01 10:00:00 |
+| 4   | 1004 | 牛客 4 号 | 1200        | 5     | 算法 | 2020-01-01 10:00:00 |
+| 5   | 1005 | 牛客 5 号 | 1600        | 6     | C++  | 2020-01-01 10:00:00 |
+| 6   | 1006 | 牛客 6 号 | 2000        | 6     | C++  | 2020-01-01 10:00:00 |
+
+试卷信息表 examination_info（exam_id 试卷 ID, tag 试卷类别, difficulty 试卷难度, duration 考试时长, release_time 发布时间）：
+
+| id  | exam_id | tag  | difficulty | duration | release_time        |
+| --- | ------- | ---- | ---------- | -------- | ------------------- |
+| 1   | 9001    | SQL  | hard       | 60       | 2021-09-01 06:00:00 |
+| 2   | 9002    | C++  | hard       | 60       | 2021-09-01 06:00:00 |
+| 3   | 9003    | 算法 | medium     | 80       | 2021-09-01 10:00:00 |
+
+试卷作答记录表 exam_record（uid 用户 ID, exam_id 试卷 ID, start_time 开始作答时间, submit_time 交卷时间, score 得分）：
+
+| id  | uid  | exam_id | start_time          | submit_time         | score |
+| --- | ---- | ------- | ------------------- | ------------------- | ----- |
+| 1   | 1001 | 9001    | 2021-09-01 09:01:01 | 2021-09-01 09:31:00 | 81    |
+| 2   | 1002 | 9002    | 2021-09-01 12:01:01 | 2021-09-01 12:31:01 | 81    |
+| 3   | 1003 | 9001    | 2021-09-01 19:01:01 | 2021-09-01 19:40:01 | 86    |
+| 4   | 1003 | 9002    | 2021-09-01 12:01:01 | 2021-09-01 12:31:51 | 89    |
+| 5   | 1004 | 9001    | 2021-09-01 19:01:01 | 2021-09-01 19:30:01 | 85    |
+| 6   | 1005 | 9002    | 2021-09-01 12:01:01 | 2021-09-01 12:31:02 | 85    |
+| 7   | 1006 | 9003    | 2021-09-07 10:01:01 | 2021-09-07 10:21:01 | 84    |
+| 8   | 1006 | 9001    | 2021-09-07 10:01:01 | 2021-09-07 10:21:01 | 80    |
+
+题目练习记录表 practice_record（uid 用户 ID, question_id 题目 ID, submit_time 提交时间, score 得分）：
+
+| id  | uid  | question_id | submit_time         | score |
+| --- | ---- | ----------- | ------------------- | ----- |
+| 1   | 1001 | 8001        | 2021-08-02 11:41:01 | 60    |
+| 2   | 1002 | 8001        | 2021-09-02 19:30:01 | 50    |
+| 3   | 1002 | 8001        | 2021-09-02 19:20:01 | 70    |
+| 4   | 1002 | 8002        | 2021-09-02 19:38:01 | 70    |
+| 5   | 1004 | 8001        | 2021-08-02 19:38:01 | 70    |
+| 6   | 1004 | 8002        | 2021-08-02 19:48:01 | 90    |
+| 7   | 1001 | 8002        | 2021-08-02 19:38:01 | 70    |
+| 8   | 1004 | 8002        | 2021-08-02 19:48:01 | 90    |
+| 9   | 1004 | 8002        | 2021-08-02 19:58:01 | 94    |
+| 10  | 1004 | 8003        | 2021-08-02 19:38:01 | 70    |
+| 11  | 1004 | 8003        | 2021-08-02 19:48:01 | 90    |
+| 12  | 1004 | 8003        | 2021-08-01 19:38:01 | 80    |
+
+请你找到高难度 SQL 试卷得分平均值大于 80 并且是 7 级的红名大佬，统计他们的 2021 年试卷总完成次数和题目总练习次数，只保留 2021 年有试卷完成记录的用户。结果按试卷完成数升序，按题目练习数降序。
+
+示例数据输出如下：
+
+| uid  | exam_cnt | question_cnt |
+| ---- | -------- | ------------ |
+| 1001 | 1        | 2            |
+| 1003 | 2        | 0            |
+
+解释：用户 1001、1003、1004、1006 满足高难度 SQL 试卷得分平均值大于 80，但只有 1001、1003 是 7 级红名大佬；1001 完成了 1 次试卷 1001，练习了 2 次题目；1003 完成了 2 次试卷 9001、9002，未练习题目（因此计数为 0）
+
+**思路：**
+
+先将条件进行初步筛选，比如先查出做过高难度 sql 试卷的用户
+
+```sql
+SELECT
+	record.uid
+FROM
+	exam_record record
+	INNER JOIN examination_info e_info ON record.exam_id = e_info.exam_id
+	JOIN user_info u_info ON record.uid = u_info.uid
+WHERE
+	e_info.tag = 'SQL'
+	AND e_info.difficulty = 'hard'
+```
+
+然后根据题目要求，接着再往里叠条件即可；
+
+但是这里又要注意：
+
+第一：不能`YEAR(submit_time)= 2021`这个条件放到最后，要在`ON`条件里，因为左连接存在返回左表全部行，右表为 null 的情形，放在 `JOIN`条件的 `ON` 子句中的目的是为了确保在连接两个表时，只有满足年份条件的记录会进行连接。这样可以避免其他年份的记录被包含在结果中。即 1001 做过 2021 年的试卷，但没有练习过，如果把条件放到最后，就会排除掉这种情况。
+
+第二，必须是`COUNT(distinct er.exam_id) exam_cnt, COUNT(distinct pr.id) question_cnt，`要加 distinct，因为有左连接产生很多重复值。
+
+**答案**：
+
+```sql
+SELECT er.uid AS UID,
+       count(DISTINCT er.exam_id) AS exam_cnt,
+       count(DISTINCT pr.id) AS question_cnt
+FROM exam_record er
+LEFT JOIN practice_record pr ON er.uid = pr.uid
+AND YEAR (er.submit_time)= 2021
+AND YEAR (pr.submit_time)= 2021
+WHERE er.uid IN
+    (SELECT er.uid
+     FROM exam_record er
+     LEFT JOIN examination_info ei ON er.exam_id = ei.exam_id
+     LEFT JOIN user_info ui ON er.uid = ui.uid
+     WHERE tag = 'SQL'
+       AND difficulty = 'hard'
+       AND LEVEL = 7
+     GROUP BY er.uid
+     HAVING avg(score) > 80)
+GROUP BY er.uid
+ORDER BY exam_cnt,
+         question_cnt DESC
+```
+
+可能细心的小伙伴会发现，为什么明明将条件限制了`tag = 'SQL' AND difficulty = 'hard'`，但是用户 1003 仍然能查出两条考试记录，其中一条的考试`tag`为 `C++`; 这是由于`LEFT JOIN`的特性，即使没有与右表匹配的行，左表的所有记录仍然会被保留。
+
+## 致敬来源
+
+本题参考自 [JavaGuide](https://github.com/Snailclimb/JavaGuide)，文件路径：`database/sql/sql-questions-03.md`。
+请在正式使用前重新撰写以避免版权问题。

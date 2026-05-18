@@ -1,0 +1,71 @@
+---
+id: jg-java-concurrent-volatile-与-happens-before-的关系-167
+title: volatile 与 happens-before 的关系
+direction: java
+category: java-concurrent
+difficulty: L4
+tags: [java-concurrent, volatile, memory]
+source_repo: Snailclimb/JavaGuide
+source_file: java/concurrent/java-concurrent-questions-02.md
+key_points: []   # TODO: 用 LLM 生成评分参考点
+status: draft    # draft | reviewed | published
+---
+
+## 题目
+
+volatile 与 happens-before 的关系
+
+## 参考答案
+
+JMM 中的 happens-before 原则是判断数据是否存在竞争、线程是否安全的重要依据。`volatile` 变量的读写操作与 happens-before 原则有着密切的关系。
+
+> 关于 happens-before 原则的详细介绍，可以参考 [JMM（Java 内存模型）详解](https://javaguide.cn/java/concurrent/jmm.html) 这篇文章。
+
+happens-before 原则中与 `volatile` 直接相关的是 **volatile 变量规则**：
+
+> **对一个 volatile 变量的写操作 happens-before 于后续对该 volatile 变量的读操作。**
+
+也就是说，如果线程 A 写入了一个 volatile 变量，线程 B 随后读取了同一个 volatile 变量，那么线程 A 在写入 volatile 变量之前所做的所有修改（包括对非 volatile 变量的修改），对线程 B 都是可见的。
+
+这个规则配合 happens-before 的 **传递性规则**（如果 A happens-before B，B happens-before C，那么 A happens-before C），可以实现一种轻量级的线程间通信。下面通过一个示例来说明：
+
+```java
+public class VolatileHappensBeforeDemo {
+    private int a = 0;
+    private int b = 0;
+    private volatile boolean flag = false;
+
+    // 线程 A 执行
+    public void writer() {
+        a = 1;           // 操作1：普通写
+        b = 2;           // 操作2：普通写
+        flag = true;     // 操作3：volatile 写
+    }
+
+    // 线程 B 执行
+    public void reader() {
+        if (flag) {      // 操作4：volatile 读
+            int x = a;   // 操作5：普通读，x 一定等于 1
+            int y = b;   // 操作6：普通读，y 一定等于 2
+            System.out.println("x=" + x + ", y=" + y);
+        }
+    }
+}
+```
+
+上面代码中，happens-before 关系链如下：
+
+1. 操作1、操作2 happens-before 操作3（**程序顺序规则**：同一线程中，前面的操作 happens-before 后面的操作）
+2. 操作3 happens-before 操作4（**volatile 变量规则**：volatile 写 happens-before volatile 读）
+3. 操作4 happens-before 操作5、操作6（**程序顺序规则**）
+
+根据 **传递性**：操作1、操作2 happens-before 操作5、操作6。
+
+因此，当线程 B 在操作4 读取到 `flag == true` 时，线程 A 在操作3 之前对 `a` 和 `b` 的修改对线程 B 一定是可见的。这里的关键在于：**volatile 变量的写-读操作，不仅保证了 volatile 变量本身的可见性，还通过 happens-before 的传递性“顺带”保证了其前后普通变量的可见性。**
+
+这也解释了为什么在实际开发中，`volatile` 经常被用作 **状态标志位**（如上面例子中的 `flag`），它可以在不使用锁的情况下，安全地在线程间传递状态信息，同时保证相关数据的可见性。
+
+## 致敬来源
+
+本题参考自 [JavaGuide](https://github.com/Snailclimb/JavaGuide)，文件路径：`java/concurrent/java-concurrent-questions-02.md`。
+请在正式使用前重新撰写以避免版权问题。

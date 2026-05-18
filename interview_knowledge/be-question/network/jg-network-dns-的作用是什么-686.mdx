@@ -1,0 +1,31 @@
+---
+id: jg-network-dns-的作用是什么-686
+title: DNS 的作用是什么？
+direction: common
+category: network
+difficulty: L3
+tags: [network, cache, tcp, dns]
+source_repo: Snailclimb/JavaGuide
+source_file: cs-basics/network/other-network-questions.md
+key_points: []   # TODO: 用 LLM 生成评分参考点
+status: draft    # draft | reviewed | published
+---
+
+## 题目
+
+DNS 的作用是什么？
+
+## 参考答案
+
+DNS（Domain Name System）域名管理系统，是当用户使用浏览器访问网址之后，使用的第一个重要协议。DNS 要解决的是**域名和 IP 地址的映射问题**。
+
+![DNS:域名系统](https://oss.javaguide.cn/github/javaguide/cs-basics/network/dns-overview.png)
+
+在一台电脑上，可能存在浏览器 DNS 缓存，操作系统 DNS 缓存，路由器 DNS 缓存。如果以上缓存都查询不到，那么 DNS 就闪亮登场了。
+
+目前 DNS 的设计采用的是分布式、层次数据库结构，**DNS 是应用层协议，它可以在 UDP 或 TCP 协议之上运行，端口为 53** 。
+
+## 致敬来源
+
+本题参考自 [JavaGuide](https://github.com/Snailclimb/JavaGuide)，文件路径：`cs-basics/network/other-network-questions.md`。
+请在正式使用前重新撰写以避免版权问题。

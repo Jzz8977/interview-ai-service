@@ -1,0 +1,56 @@
+---
+id: jg-java-concurrent-callable-和-future-有什么关系-209
+title: Callable 和 Future 有什么关系？
+direction: java
+category: java-concurrent
+difficulty: L2
+tags: [java-concurrent]
+source_repo: Snailclimb/JavaGuide
+source_file: java/concurrent/java-concurrent-questions-03.md
+key_points: []   # TODO: 用 LLM 生成评分参考点
+status: draft    # draft | reviewed | published
+---
+
+## 题目
+
+Callable 和 Future 有什么关系？
+
+## 参考答案
+
+我们可以通过 `FutureTask` 来理解 `Callable` 和 `Future` 之间的关系。
+
+`FutureTask` 提供了 `Future` 接口的基本实现，常用来封装 `Callable` 和 `Runnable`，具有取消任务、查看任务是否执行完成以及获取任务执行结果的方法。`ExecutorService.submit()` 方法返回的其实就是 `Future` 的实现类 `FutureTask` 。
+
+```java
+<T> Future<T> submit(Callable<T> task);
+Future<?> submit(Runnable task);
+```
+
+`FutureTask` 不光实现了 `Future`接口，还实现了`Runnable` 接口，因此可以作为任务直接被线程执行。
+
+![](https://oss.javaguide.cn/github/javaguide/java/concurrent/completablefuture-class-diagram.jpg)
+
+`FutureTask` 有两个构造函数，可传入 `Callable` 或者 `Runnable` 对象。实际上，传入 `Runnable` 对象也会在方法内部转换为`Callable` 对象。
+
+```java
+public FutureTask(Callable<V> callable) {
+    if (callable == null)
+        throw new NullPointerException();
+    this.callable = callable;
+    this.state = NEW;
+}
+public FutureTask(Runnable runnable, V result) {
+    // 通过适配器RunnableAdapter来将Runnable对象runnable转换成Callable对象
+    this.callable = Executors.callable(runnable, result);
+    this.state = NEW;
+}
+```
+
+`FutureTask`相当于对`Callable` 进行了封装，管理着任务执行的情况，存储了 `Callable` 的 `call` 方法的任务执行结果。
+
+关于更多 `Future` 的源码细节，可以肝这篇万字解析，写的很清楚：[Java 是如何实现 Future 模式的？万字详解！](https://juejin.cn/post/6844904199625375757)。
+
+## 致敬来源
+
+本题参考自 [JavaGuide](https://github.com/Snailclimb/JavaGuide)，文件路径：`java/concurrent/java-concurrent-questions-03.md`。
+请在正式使用前重新撰写以避免版权问题。
