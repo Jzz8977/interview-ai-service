@@ -6,6 +6,7 @@ import { healthRoutes } from './routes/health.js';
 import { authHook } from './middleware/auth.js';
 import { categoriesRoutes } from './routes/categories.js';
 import { interviewRoutes } from './routes/interview.js';
+import { mistakesRoutes } from './routes/mistakes.js';
 
 export async function buildServer() {
   const app = Fastify({ logger: false });
@@ -26,6 +27,7 @@ export async function buildServer() {
       api.addHook('onRequest', authHook);
       await api.register(categoriesRoutes);
       await api.register(interviewRoutes);
+      await api.register(mistakesRoutes);
     },
     { prefix: '/api' },
   );
