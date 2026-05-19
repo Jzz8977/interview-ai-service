@@ -14,7 +14,8 @@
     "init-db": "tsx scripts/02-init-db.ts",
     "build-vectors": "tsx scripts/03-build-vectors.ts",
     "test-embedding": "tsx scripts/test-embedding.ts",
-    "test-retrieval": "tsx scripts/test-retrieval.ts"
+    "test-retrieval": "tsx scripts/test-retrieval.ts",
+    "test-llm": "tsx scripts/test-llm.ts"
   },
   "dependencies": {
     "@lancedb/lancedb": "^0.21.1",
