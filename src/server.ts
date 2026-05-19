@@ -3,7 +3,6 @@ import { config } from './config.js';
 import { logger } from './utils/logger.js';
 import { AppError } from './utils/errors.js';
 import { healthRoutes } from './routes/health.js';
-import { authHook } from './middleware/auth.js';
 import { categoriesRoutes } from './routes/categories.js';
 import { interviewRoutes } from './routes/interview.js';
 import { mistakesRoutes } from './routes/mistakes.js';
@@ -21,10 +20,10 @@ export async function buildServer() {
 
   await app.register(healthRoutes);
 
-  // 所有 /api/* 走 JWT 验签
+  // /api/* 不再做 JWT 验签；userId 由主后端在请求中传递（POST 走 body，
+  // GET /mistakes 走 query）。本服务仅供主后端内网调用。
   await app.register(
     async (api) => {
-      api.addHook('onRequest', authHook);
       await api.register(categoriesRoutes);
       await api.register(interviewRoutes);
       await api.register(mistakesRoutes);

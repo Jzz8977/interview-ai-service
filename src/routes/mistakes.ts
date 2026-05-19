@@ -3,7 +3,9 @@ import { z } from 'zod';
 import { AppError } from '../utils/errors.js';
 import { listMistakes } from '../services/mistake.js';
 
+// GET 无 body，userId 由主后端作为 query 参数传入
 const Query = z.object({
+  userId: z.string().min(1),
   category: z.string().min(1).optional(),
   limit: z.coerce.number().int().min(1).max(200).optional(),
   offset: z.coerce.number().int().min(0).optional(),
@@ -22,6 +24,6 @@ export async function mistakesRoutes(app: FastifyInstance): Promise<void> {
       offset: parsed.data.offset ?? 0,
     };
     if (parsed.data.category) opts.category = parsed.data.category;
-    return listMistakes(req.userId, opts);
+    return listMistakes(parsed.data.userId, opts);
   });
 }

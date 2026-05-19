@@ -1,20 +1,10 @@
 import 'dotenv/config';
 
-function required(name: string, fallback?: string): string {
-  const v = process.env[name] ?? fallback;
-  if (v === undefined || v === '') {
-    throw new Error(`Missing required env var: ${name}`);
-  }
-  return v;
-}
-
 export const VERSION = '0.1.0';
 
 export const config = {
   port: Number(process.env.PORT ?? 3001),
   nodeEnv: process.env.NODE_ENV ?? 'development',
-
-  jwtSecret: required('JWT_SECRET', 'please-change-me-in-production'),
 
   deepseek: {
     apiKey: process.env.DEEPSEEK_API_KEY ?? '',

@@ -9,14 +9,17 @@ import {
   recordAnswer,
 } from '../services/question.js';
 import { gradeAnswer } from '../services/grading.js';
-import { logger } from '../utils/logger.js';
+import { logger, trunc } from '../utils/logger.js';
 
+// userId 由主后端在 body 中传入（已删除 JWT 验签，主后端负责鉴权）
 const StartBody = z.object({
+  userId: z.string().min(1),
   category: z.string().min(1),
   count: z.number().int().min(1).max(20).optional(),
 });
 
 const AnswerBody = z.object({
+  userId: z.string().min(1),
   sessionId: z.string().min(1),
   questionId: z.string().min(1),
   userAnswer: z.string().min(1),
@@ -28,7 +31,7 @@ export async function interviewRoutes(app: FastifyInstance): Promise<void> {
     if (!parsed.success) {
       throw AppError.badRequest(`invalid body: ${parsed.error.issues.map((i) => i.message).join('; ')}`);
     }
-    const { category } = parsed.data;
+    const { userId, category } = parsed.data;
     const count = parsed.data.count ?? 10;
 
     const questions = pickQuestions(category, count);
@@ -37,10 +40,18 @@ export async function interviewRoutes(app: FastifyInstance): Promise<void> {
     }
 
     const session = createSession(
-      req.userId,
+      userId,
       category,
       questions.map((q) => q.id),
     );
+
+    logger.info('开始面试', {
+      userId,
+      category,
+      requestedCount: count,
+      pickedCount: questions.length,
+      sessionId: session.id,
+    });
 
     // 注意：绝不返回 referenceAnswer，前端用户能看到就泄题
     return {
@@ -61,17 +72,27 @@ export async function interviewRoutes(app: FastifyInstance): Promise<void> {
         `invalid body: ${parsed.error.issues.map((i) => i.message).join('; ')}`,
       );
     }
-    const { sessionId, questionId, userAnswer } = parsed.data;
+    const { userId, sessionId, questionId, userAnswer } = parsed.data;
 
-    // 校验：session 存在、属于当前用户、题目在本 session 内
+    // 校验：session 存在、属于该 userId、题目在本 session 内
     const session = getSession(sessionId);
     if (!session) throw AppError.notFound('session 不存在');
-    if (session.userId !== req.userId) throw AppError.unauthorized('session 不属于当前用户');
+    if (session.userId !== userId) throw AppError.badRequest('session 不属于该用户');
     if (!session.questionIds.includes(questionId)) {
       throw AppError.badRequest('该题不在本次面试会话中');
     }
     const question = getQuestion(questionId);
     if (!question) throw AppError.notFound('题目不存在');
+
+    logger.info('收到答题', {
+      userId,
+      sessionId,
+      questionId,
+      questionTitle: question.title,
+      questionType: question.questionType,
+      category: question.category,
+      userAnswer: trunc(userAnswer, 500),
+    });
 
     // 切到原生流，手动写 SSE
     reply.hijack();
@@ -94,7 +115,7 @@ export async function interviewRoutes(app: FastifyInstance): Promise<void> {
           try {
             recordAnswer({
               sessionId,
-              userId: req.userId,
+              userId,
               questionId,
               userAnswer,
               isWrong: result.isWrong,
@@ -104,6 +125,14 @@ export async function interviewRoutes(app: FastifyInstance): Promise<void> {
           } catch (e) {
             logger.error('写 answers 表失败', (e as Error).message);
           }
+          logger.info('评判完成', {
+            userId,
+            questionId,
+            questionTitle: question.title,
+            isWrong: result.isWrong,
+            relatedQuestionIds: result.relatedQuestionIds,
+            feedbackLength: result.feedback.length,
+          });
           send('done', {
             isWrong: result.isWrong,
             relatedQuestionIds: result.relatedQuestionIds,

@@ -1,5 +1,6 @@
 import { getEmbedding } from './embedding.js';
 import { openChunksTable } from '../db/lancedb.js';
+import { logger, trunc } from '../utils/logger.js';
 import type { Question } from '../types.js';
 
 export interface RetrievedChunk {
@@ -35,8 +36,15 @@ export async function retrieveRelated(
   question: Question,
   userAnswer: string,
 ): Promise<RetrievalResult> {
+  const queryText = `${question.title}\n${userAnswer}`;
+  logger.info('向量检索-查询', {
+    category: question.category,
+    excludeQuestionId: question.id,
+    queryText: trunc(queryText),
+  });
+
   const emb = getEmbedding();
-  const [qvec] = await emb.embed([`${question.title}\n${userAnswer}`], 'query');
+  const [qvec] = await emb.embed([queryText], 'query');
 
   const table = await openChunksTable();
   const rows = await table
@@ -54,6 +62,17 @@ export async function retrieveRelated(
       text: String(r.text),
       distance: Number(r._distance),
     }));
+
+  logger.info('向量检索-命中', {
+    category: question.category,
+    hitCount: chunks.length,
+    chunks: chunks.map((c) => ({
+      questionId: c.questionId,
+      chunkType: c.chunkType,
+      distance: Number(c.distance.toFixed(4)),
+      text: trunc(c.text, 80),
+    })),
+  });
 
   const related: string[] = [];
   for (const c of chunks) {

@@ -32,7 +32,6 @@ data/vectors/                   LanceDB（.gitignore，由脚本重建）
 | 变量 | 说明 |
 |---|---|
 | `PORT` | 服务端口，默认 3001 |
-| `JWT_SECRET` | JWT 验签密钥（HS256），**生产必须改** |
 | `DEEPSEEK_API_KEY` / `DEEPSEEK_BASE_URL` / `DEEPSEEK_MODEL` | DeepSeek 评判 |
 | `SILICONFLOW_API_KEY` / `SILICONFLOW_MODEL` | 硅基流动 Embedding |
 | `EMBEDDING_PROVIDER` | `siliconflow`（MVP 仅此） |
@@ -43,7 +42,7 @@ data/vectors/                   LanceDB（.gitignore，由脚本重建）
 
 ```bash
 npm install
-cp .env.example .env          # 填写 JWT_SECRET / DEEPSEEK_API_KEY / SILICONFLOW_API_KEY
+cp .env.example .env          # 填写 DEEPSEEK_API_KEY / SILICONFLOW_API_KEY
 
 # 数据准备：必须按顺序执行（每步可重复跑）
 npm run preprocess            # data/raw → data/processed/questions.json
@@ -59,8 +58,8 @@ curl http://localhost:3001/health
 
 ## 接口
 
-除 `/health` 外所有接口需 `Authorization: Bearer <jwt>`（HS256，payload 含 `userId`）。
-接口契约详见 [PRD 第 6 节](./interview-ai-service-prd.md#6-api-接口规范)。
+**已移除 JWT 验签**：鉴权由主后端负责，`userId` 由主后端在请求中传入
+（POST 走 body，GET `/mistakes` 走 query）。详细契约见 [API.md](./API.md)。
 
 | 方法 | 路径 | 说明 |
 |---|---|---|
@@ -89,7 +88,7 @@ pm2 logs interview-ai       # 看日志
 ```
 
 - `--max-memory-restart 500M`：超 500MB 自动重启（验收要求启动占用 < 500MB）。
-- 服务**不暴露公网**，仅主后端内网调用；`JWT_SECRET` 与主后端约定一致。
+- 服务**不暴露公网**，仅主后端内网调用（已无自身鉴权，必须靠网络隔离）。
 - 题库更新流程：改 `data/raw` → 重跑三脚本 → `pm2 restart interview-ai`。
 
 ## 后续迭代（不在 MVP）
