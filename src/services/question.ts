@@ -112,6 +112,33 @@ export function createSession(userId: string, category: string, questionIds: str
   return { id, userId, category, questionIds };
 }
 
+/** 写入一条答题记录（评判结束后调用）。 */
+export function recordAnswer(params: {
+  sessionId: string;
+  userId: string;
+  questionId: string;
+  userAnswer: string;
+  isWrong: boolean;
+  feedback: string;
+  relatedQuestionIds: string[];
+}): void {
+  getDb()
+    .prepare(
+      `INSERT INTO answers
+       (session_id, user_id, question_id, user_answer, is_wrong, feedback, related_question_ids)
+       VALUES (?, ?, ?, ?, ?, ?, ?)`,
+    )
+    .run(
+      params.sessionId,
+      params.userId,
+      params.questionId,
+      params.userAnswer,
+      params.isWrong ? 1 : 0,
+      params.feedback,
+      JSON.stringify(params.relatedQuestionIds),
+    );
+}
+
 /** 读取会话（用于答题接口校验 sessionId/questionId）。 */
 export function getSession(id: string): Session | null {
   const row = getDb().prepare('SELECT * FROM sessions WHERE id = ?').get(id) as

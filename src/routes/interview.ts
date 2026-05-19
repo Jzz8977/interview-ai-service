@@ -1,11 +1,25 @@
 import type { FastifyInstance } from 'fastify';
 import { z } from 'zod';
 import { AppError } from '../utils/errors.js';
-import { createSession, pickQuestions } from '../services/question.js';
+import {
+  createSession,
+  getQuestion,
+  getSession,
+  pickQuestions,
+  recordAnswer,
+} from '../services/question.js';
+import { gradeAnswer } from '../services/grading.js';
+import { logger } from '../utils/logger.js';
 
 const StartBody = z.object({
   category: z.string().min(1),
   count: z.number().int().min(1).max(20).optional(),
+});
+
+const AnswerBody = z.object({
+  sessionId: z.string().min(1),
+  questionId: z.string().min(1),
+  userAnswer: z.string().min(1),
 });
 
 export async function interviewRoutes(app: FastifyInstance): Promise<void> {
@@ -38,5 +52,72 @@ export async function interviewRoutes(app: FastifyInstance): Promise<void> {
         questionText: q.questionText,
       })),
     };
+  });
+
+  app.post('/interview/answer/stream', async (req, reply) => {
+    const parsed = AnswerBody.safeParse(req.body);
+    if (!parsed.success) {
+      throw AppError.badRequest(
+        `invalid body: ${parsed.error.issues.map((i) => i.message).join('; ')}`,
+      );
+    }
+    const { sessionId, questionId, userAnswer } = parsed.data;
+
+    // 校验：session 存在、属于当前用户、题目在本 session 内
+    const session = getSession(sessionId);
+    if (!session) throw AppError.notFound('session 不存在');
+    if (session.userId !== req.userId) throw AppError.unauthorized('session 不属于当前用户');
+    if (!session.questionIds.includes(questionId)) {
+      throw AppError.badRequest('该题不在本次面试会话中');
+    }
+    const question = getQuestion(questionId);
+    if (!question) throw AppError.notFound('题目不存在');
+
+    // 切到原生流，手动写 SSE
+    reply.hijack();
+    const res = reply.raw;
+    res.writeHead(200, {
+      'Content-Type': 'text/event-stream',
+      'Cache-Control': 'no-cache',
+      Connection: 'keep-alive',
+    });
+
+    const send = (event: string, data: unknown): void => {
+      res.write(`event: ${event}\ndata: ${JSON.stringify(data)}\n\n`);
+    };
+
+    await new Promise<void>((resolve) => {
+      gradeAnswer(question, userAnswer, {
+        onMeta: (m) => send('meta', m),
+        onChunk: (text) => send('chunk', { text }),
+        onDone: (result) => {
+          try {
+            recordAnswer({
+              sessionId,
+              userId: req.userId,
+              questionId,
+              userAnswer,
+              isWrong: result.isWrong,
+              feedback: result.feedback,
+              relatedQuestionIds: result.relatedQuestionIds,
+            });
+          } catch (e) {
+            logger.error('写 answers 表失败', (e as Error).message);
+          }
+          send('done', {
+            isWrong: result.isWrong,
+            relatedQuestionIds: result.relatedQuestionIds,
+          });
+          res.end();
+          resolve();
+        },
+        onError: (err) => {
+          logger.error('评判失败', err.message);
+          send('error', { message: err.message });
+          res.end();
+          resolve();
+        },
+      });
+    });
   });
 }
