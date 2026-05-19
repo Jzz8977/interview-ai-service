@@ -3,6 +3,8 @@ import { config } from './config.js';
 import { logger } from './utils/logger.js';
 import { AppError } from './utils/errors.js';
 import { healthRoutes } from './routes/health.js';
+import { authHook } from './middleware/auth.js';
+import { categoriesRoutes } from './routes/categories.js';
 
 export async function buildServer() {
   const app = Fastify({ logger: false });
@@ -16,6 +18,15 @@ export async function buildServer() {
   });
 
   await app.register(healthRoutes);
+
+  // 所有 /api/* 走 JWT 验签
+  await app.register(
+    async (api) => {
+      api.addHook('onRequest', authHook);
+      await api.register(categoriesRoutes);
+    },
+    { prefix: '/api' },
+  );
 
   return app;
 }
