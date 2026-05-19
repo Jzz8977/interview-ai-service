@@ -15,7 +15,8 @@
     "build-vectors": "tsx scripts/03-build-vectors.ts",
     "test-embedding": "tsx scripts/test-embedding.ts",
     "test-retrieval": "tsx scripts/test-retrieval.ts",
-    "test-llm": "tsx scripts/test-llm.ts"
+    "test-llm": "tsx scripts/test-llm.ts",
+    "test-grading": "tsx scripts/test-grading.ts"
   },
   "dependencies": {
     "@lancedb/lancedb": "^0.21.1",
